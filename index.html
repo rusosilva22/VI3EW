@@ -242,6 +242,34 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
 .figsay.asking{pointer-events:auto;max-width:230px;font-weight:600}.figsay .fbk{font-weight:400;margin:4px 0;color:#7a2a1f}.figsay .fin{display:flex;gap:6px;margin-top:6px}.figsay input{width:90px;font:inherit;padding:2px 4px;border:2px solid var(--navy)}.figsay button{font:inherit;font-weight:700;background:var(--navy);color:#fff;border:0;padding:2px 8px;cursor:pointer}
 .figsay{background:#fff;border:3px solid var(--navy);padding:2px 8px;font-size:.75rem;font-weight:700;opacity:0;transition:opacity .2s;max-width:150px}
 
+.labbox[data-built="ppu"] .leftcol{position:sticky;top:64px;align-self:start}@media (max-width:760px){.labbox[data-built="ppu"] .leftcol{position:static}}
+.ppx{background:linear-gradient(#f2f0e8,#e2dfd4);border:2px solid #b9b5a8;border-radius:46% 46% 16px 16px/26% 26% 16px 16px;padding:7% 4% 4%;width:100%;max-width:520px;margin:0 auto;box-sizing:border-box;container-type:inline-size}
+.ppx-logo{width:30%;margin:0 auto 3cqw;background:#3fa877;color:#fff;border-radius:999px;text-align:center;font:italic 900 4.4cqw/1.6 Arial,sans-serif;letter-spacing:.3cqw}
+.ppx-body{display:grid;grid-template-columns:15% 48% 1fr;gap:3.5%;align-items:start}
+.ppx .pk{box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4cqw;border:1.5px solid #3a3a3a;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#fbfaf5,#dcd9ce);box-shadow:0 2px 0 #9c988b;font:700 3.8cqw/1 Arial,sans-serif;color:#222;aspect-ratio:1.6;width:100%;padding:0;margin:0}
+.ppx .pk:active{transform:translateY(1px);box-shadow:0 1px 0 #9c988b}.ppx .pk:hover{background:radial-gradient(ellipse at 50% 30%,#fff,#e8e5da)}
+.ppx .pk:focus-visible{outline:3px solid #1f3a6b;outline-offset:2px}
+.ppx .pk svg{width:52%;height:62%}.ppx .pk small{font-size:2.5cqw;font-weight:500}
+.ppx .pk.edit{color:#2e9d8f;font-size:3.2cqw}
+.ppx-lk{display:flex;flex-direction:column;gap:3cqw;align-items:center}.ppx-lk span{font:2.7cqw Arial,sans-serif;color:#444;margin-top:-2.2cqw}
+.ppx-sk{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:4cqw;padding:0 6%}.ppx-sk .pk svg{width:45%}
+.ppx-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw}
+.ppx-ir{background:#111;height:3.6cqw;width:70%;justify-self:center;align-self:end}
+.ppx-lcd{position:relative;aspect-ratio:2/1;background:linear-gradient(160deg,#b9df5c,#94c93f);color:#1a2a0d;border:2.4cqw solid #dad7ce;box-shadow:inset 0 0 0 1px #9a978c;container-type:inline-size;overflow:hidden;font-family:'DejaVu Sans Mono','Courier New',monospace;box-sizing:border-box}
+.ppx-lcd.off{background:linear-gradient(160deg,#5d6a4c,#4c5a3e)}
+.ppx-lcd .ll{position:absolute;left:3%;right:3%;font-size:6.6cqw;line-height:1.25;white-space:nowrap;letter-spacing:.1cqw}
+.ppx-lcd .ll.c{text-align:center}.ppx-lcd .ll.r{left:auto;right:3%;text-align:right;font-size:6.2cqw}
+.ppx-lcd .ll.big{font-size:19cqw;line-height:1;left:4%;right:auto;font-weight:500}.ppx-lcd .ll.big u{text-decoration:none;margin-left:4cqw}
+.ppx-lcd .ll.inv{right:auto;background:#1a2a0d;color:#b2dc56;padding:0 1cqw}
+.ppx-lcd .ll.sp{display:flex;justify-content:space-between}
+.ppx-lcd .cur{background:#1a2a0d;color:#b2dc56;font-weight:inherit;padding:0 .6cqw}
+.ppx-lcd .lsk{position:absolute;left:2%;right:2%;bottom:3%;border-top:.7cqw solid #1a2a0d;display:grid;grid-template-columns:repeat(3,1fr);font-size:6.4cqw;line-height:1.35}
+.ppx-lcd .lsk span:nth-child(2){text-align:center}.ppx-lcd .lsk span:nth-child(3){text-align:right}
+@media (max-width:760px){.ppx{max-width:100%}}
+.card.ppsoon .art{position:relative}.card.ppsoon .art::after{display:none}.card.ppsoon canvas{opacity:.55;filter:grayscale(.35)}
+.soonband{position:absolute;left:-6px;right:-6px;top:50%;transform:translateY(-50%) rotate(-8deg);z-index:2;background:var(--navy);color:#fff;text-align:center;font-size:.8rem;padding:.45rem 0;letter-spacing:.06em;box-shadow:3px 3px 0 rgba(0,0,0,.25);pointer-events:none}
+#soonToast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);max-width:min(92vw,480px);background:var(--navy);color:#fff;border:3px solid #fff;box-shadow:5px 5px 0 rgba(0,0,0,.3);padding:.8rem 1.1rem;font-weight:600;line-height:1.4;z-index:999;transition:transform .25s ease;text-align:center}
+#soonToast.show{transform:translate(-50%,0)}@media (prefers-reduced-motion:reduce){#soonToast{transition:none}}
 </style>
 </head>
 <body>
@@ -278,6 +306,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
 <button class="card live" data-name="shimadzu uv-1280 uv-vis spectrophotometer" id="uv80" data-added="2026-12-05"><span class="tag px">New</span><span class="art"><canvas class="spin3" width="160" height="160" role="img" aria-label="Pixel art of the Shimadzu UV-1280"></canvas></span><span class="name px">Shimadzu UV-1280</span></button>
 <button class="card live" data-name="shimadzu biospec-nano micro-volume uv-vis nucleic acid protein quantitation" id="uvnano" data-added="2026-12-05"><span class="tag px">New</span><span class="art"><canvas class="spin4" width="160" height="160" role="img" aria-label="Pixel art of the Shimadzu BioSpec-nano"></canvas></span><span class="name px">Shimadzu BioSpec-nano</span></button>
 <button class="card live" data-name="shimadzu nexera x4 hplc uhplc liquid chromatography" id="hplcx" data-added="2026-12-05"><span class="tag px">New</span><span class="art"><canvas class="spin5" width="160" height="160" role="img" aria-label="Pixel art of the Shimadzu Nexera X4"></canvas></span><span class="name px">Shimadzu Nexera X4 HPLC</span></button>
+<button class="card live ppsoon" data-name="bio-rad powerpac universal power supply electrophoresis sds-page western blot gel" id="ppu" aria-disabled="true" aria-describedby="soonToast"><span class="art"><span class="soonband px" aria-hidden="true">Coming soon</span><canvas class="spin6" width="160" height="160" role="img" aria-label="Pixel art of the Bio-Rad PowerPac Universal"></canvas></span><span class="name px">Bio-Rad PowerPac Universal</span></button>
 <div class="card soon" data-name="uplc-ms mass spectrometry"><span class="art px">?</span><span class="name px">UPLC-MS<br>Coming soon</span></div>
 <div class="card soon" data-name="nmr spectrometer"><span class="art px">?</span><span class="name px">NMR<br>Coming soon</span></div>
 <div class="card soon" data-name="fluorescence spectrofluorophotometer"><span class="art px">?</span><span class="name px">Fluorometer<br>Coming soon</span></div>
@@ -403,6 +432,19 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
   /* "New" tags last two weeks: set data-added (YYYY-MM-DD) on a card and the tag disappears 14 days later */
   [].forEach.call(document.querySelectorAll('.card[data-added]'),function(c){var t=c.querySelector('.tag'),d=Date.parse(c.dataset.added+'T00:00:00');if(t&&d&&(Date.now()-d)/864e5>14)t.remove();});
   document.getElementById('hplcx').addEventListener('click',function(){location.hash='#/nexera-x4';});
+  var PPU_LIVE=false;/* set to true when the PowerPac Universal lab is ready to open */
+  function soonToast(t){var el=document.getElementById('soonToast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(soonToast.h);soonToast.h=setTimeout(function(){el.classList.remove('show');},3800);}
+  document.getElementById('ppu').addEventListener('click',function(){if(PPU_LIVE)location.hash='#/powerpac-universal';else soonToast('The Bio-Rad PowerPac Universal is being built. Coming soon!');});
+  var sprite6=new Image();sprite6.src='data:image/png;base64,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';
+  var c6=document.querySelector('canvas.spin6'),x6=c6.getContext('2d');
+  function draw6(){
+    var k=still?1:Math.round(Math.cos(t+9)*8)/8;
+    x6.clearRect(0,0,160,160);x6.imageSmoothingEnabled=false;
+    x6.save();x6.translate(80,80+(still?0:Math.round(Math.sin((t+9)*2)*3)));x6.scale(k||0.06,1);
+    if(sprite6.complete&&sprite6.naturalWidth){var w=sprite6.naturalWidth,hh=sprite6.naturalHeight,sc=Math.min(144/w,144/hh),dw=Math.round(w*sc),dh=Math.round(hh*sc);x6.drawImage(sprite6,-dw/2,-dh/2,dw,dh);}
+    x6.restore();
+  }
+  sprite6.onload=draw6;draw6();if(!still)setInterval(draw6,80);
 
 
   var tabs=[].slice.call(document.querySelectorAll('.tab')),
@@ -448,6 +490,11 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     how:[['Solvent bottles and SSU-40','Bottles sit on a rail on top of the stack. The SSU-40 picks which of up to 4 bottles each pump draws from and degasses the solvent online.'],['LC-40B X4 pump','A binary gradient pump with four independently actuated plungers and pressure feedback. It mixes line A and line B along the time program with very little pulsation.'],['SIL-40C X4 autosampler','Draws sample from a vial and injects it through a low-volume, high-pressure valve, with needle rinsing to limit carryover.'],['CTO-40C column oven','Holds the column at a steady temperature. The column goes in with its flow arrow pointing toward the detector.'],['SPD-M40 X4 PDA detector','A photodiode array detector with a capillary flow cell, which cuts the baseline drift that refractive-index changes cause during a gradient.'],['SCL-40 controller and LabSolutions','The touchscreen on top shows the status of the stack. A PC running LabSolutions builds the method, runs the batch and records the chromatogram.']],
     use:'It suits fast, high-resolution separations: pharmaceutical impurities, peptide mapping, drug metabolism and pharmacokinetic studies, and high-throughput LC-MS/MS. Narrow-bore columns also cut solvent use a lot.',
     steps:['Look over every module','Load mobile phases A and B','Power on and purge','Start the pump, then clamp the column upright and connect it','Build and download the method','Equilibrate, run and read the peaks','Wash and shut down']},
+  'powerpac-universal':{name:'Bio-Rad PowerPac Universal',
+    short:'The Bio-Rad PowerPac Universal is a programmable power supply for electrophoresis and blotting. It delivers 10 to 500 V, 0.01 to 2.5 A and 1 to 500 W, as constant voltage, constant current or constant power, and switches between them automatically if a limit is reached. It has four sets of output jacks in parallel, a 128 x 64 pixel backlit LCD, a timer from 1 minute to 99 hours 59 minutes, volt-hour control, and it stores 9 methods of up to 9 steps each.',
+    how:[['Output jacks','Four pairs of recessed banana jacks on the front, two on each side of the keypad, all in parallel, so up to four identical cells can run at once. Red is positive (anode), black is negative (cathode).'],['Constant value and limits','You pick one value to hold constant (V, mA or W) and the other two act as limits. If the gel draws enough to hit a limit, the unit crosses over to hold that one instead.'],['Timer and volt-hours','A run can stop after a set time (HRS), after a set number of volt-hours (VHRS), or run until you stop it (UNTIMED).'],['Keys and screen','Run/pause (running figure), stop/home, setup, three soft keys under the screen whose job is shown on the bottom line, a phone-style keypad with EDIT and CE, two arrow keys and an IR port.'],['Safety','No-load detection, sudden load change detection, overload and short-circuit detection, overvoltage protection and ground leak detection. It stops and shows an error code when one trips.'],['Body','A cream front console with the keypad, a smoked green cover over the electronics, a cooling fan and power inlet on the back, the power switch near the back of the right side, and green half-moon runners along both sides. 27.5 x 34.0 x 10.0 cm, 2.5 kg.']],
+    use:'It covers everything from mini vertical SDS-PAGE gels and agarose gels to high-throughput cells and western blot transfers, which is why it is the first instrument in the western blot set. For this practice lab you will plug in a gel tank, switch on, set 200 V constant for 35 minutes in manual mode, run the gel, and read the volt-hours when it finishes.',
+    steps:['Look over the power supply','Plug in the gel tank leads','Switch on','Choose MANUAL','Set 200 V','Set 35 minutes','Run','Watch the current and dye front','Let it finish','Read the volt-hours','Exit','Switch off and unplug']},
   'uv-1280':{name:'Shimadzu UV-1280',
     short:'The Shimadzu UV-1280 is a compact UV-Vis spectrophotometer with a monitor double-beam optical system. It scans 190 to 1100 nm with a 5 nm spectral bandwidth. It is older and simpler than the touch screen and PC-software models: you run it entirely from the front panel, using an LCD, four function keys (F1 to F4) and a number keypad. It can save data to a USB flash drive, and a PC can control it through UVProbe software.',
     how:[['Light source','A deuterium lamp covers the ultraviolet range and a 20 W halogen lamp covers the visible range. The instrument records how long each lamp has been used, so you can plan replacements.'],['Monochromator','An aberration-correcting concave holographic grating picks one wavelength at a time, with a 5 nm spectral bandwidth.'],['Sample and reference','A monitor double beam watches the lamp output so drift is corrected. The standard compartment holds one 10 mm cell at a time, so you measure the blank first, then swap in the sample. Accessories add multi-cell holders, test tube holders and sippers.'],['Detector','A silicon photodiode measures the light that gets through.'],['Front panel','The LCD and keys run seven modes: Photometric, Spectrum, Quantitation, Kinetics, Time Scan, Multi-component Quantitation and Biomethod.']],
@@ -475,7 +522,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     return a+(s.base||0)+(s.slope||0)*(nm-LAB.lo)/100+0.003*Math.sin(nm*1.7)*Math.cos(nm*0.31);
   }
   /* ===== Shared 3D extras: zoom slider, black bench, lab-coat figure that reacts to the checklist ===== */
-  var BENCH={'nexera-x4':[120,130,110],'uv-1900i-plus':[49.6,100,84],'uv-2600i-plus':[57,93,78],'uv-1280':[115.2,174,158],'biospec-nano':[156,79,80]};
+  var BENCH={'powerpac-universal':[70,220,185],'nexera-x4':[120,130,110],'uv-1900i-plus':[49.6,100,84],'uv-2600i-plus':[57,93,78],'uv-1280':[115.2,174,158],'biospec-nano':[156,79,80]};
   var FIGBACK=620;
   var FIG={cvs:null,pose:'idle',t:0,timer:null,bubble:null,count:-1,key:'',still:window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches};
   function bx(w,h,d,x,y,z,col,cls){
@@ -2809,8 +2856,381 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     renderLS();isolate(null);showSolv('');tsPaint();flow();sync3d();
     say('');labSteps();
   }
+  /* ===================== Bio-Rad PowerPac Universal lab ===================== */
+  /* Built from the user's photos (front, left, right, back, bottom, top) and Bio-Rad Bulletin 6371:
+     27.5 W x 34.0 D x 10.0 H cm. 1 px = 1 mm here. Screens copied from the user's photos;
+     EDIT LIMITS / EDIT TIME soft-key labels follow the PowerPac HV manual (same firmware family). */
+  function initPPU(st){
+    if(st.dataset.built==='ppu'){labSteps();return;}
+    st.innerHTML='';st.dataset.built='ppu';st.className='labbox';
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var KEYS='<div class="ppx-lk"><button class="pk" data-k="RUN" aria-label="Run / pause">'+
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4" r="1.6" fill="#111"/><path d="M8 9l4-2 3 3 3 1M12 7l-2 6 4 3-1 5M10 13l-4 6"/></g></svg></button>'+
+      '<button class="pk" data-k="STOP" aria-label="Stop / home"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M5 4h6l4 4v6l-4 4H5l-4-4V8z" fill="none" stroke="#111" stroke-width="1.6"/><path d="M6 15v-5m2 5V8m2 7V9" stroke="#111" stroke-width="1.3"/><path d="M14 20L19 2" stroke="#111" stroke-width="1.2"/><path d="M20 12l6-6 6 6h-2v7h-8v-7z" fill="#111"/></svg></button><span>stop/home</span>'+
+      '<button class="pk" data-k="SETUP" aria-label="Setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3a5 5 0 006 6l7 9-2 2-9-7a5 5 0 01-6-6l3 3 3-1 1-3z" fill="#111"/></svg></button><span>setup</span></div>';
+    var SOFT='<div class="ppx-sk">'+[1,2,3].map(function(i){return '<button class="pk" data-k="S'+i+'" aria-label="Soft key '+i+'"><svg viewBox="0 0 20 10" aria-hidden="true"><path d="M5 7l5-4 5 4" fill="none" stroke="#111" stroke-width="2"/></svg></button>';}).join('')+'</div>';
+    var KP=[['1',''],['2','abc'],['3','def'],['4','ghi'],['5','jkl'],['6','mno'],['7','pqrs'],['8','tuv'],['9','wxyz'],['EDIT',''],['0',''],['CE','']];
+    var PAD='<div class="ppx-kp">'+KP.map(function(k){return '<button class="pk'+(k[0]==='EDIT'?' edit':'')+'" data-k="'+k[0]+'" aria-label="'+k[0]+'">'+k[0]+(k[1]?'<small>'+k[1]+'</small>':'')+'</button>';}).join('')+
+      '<button class="pk" data-k="DN" aria-label="Down arrow">&#9660;</button><button class="pk" data-k="UP" aria-label="Up arrow">&#9650;</button><i class="ppx-ir" title="IR port" aria-hidden="true"></i></div>';
+    st.innerHTML=
+    '<div class="hint" id="labHint" aria-live="polite"></div>'+
+    '<div class="lab"><div class="labgrid">'+
+    '<div class="leftcol"><div class="view3d" id="v3d" role="img" aria-label="3D model of the Bio-Rad PowerPac Universal power supply next to a gel tank. Drag to rotate."><span class="vhint">Drag to rotate</span><div class="scene" id="scene"><div class="cub" id="cub"></div></div>'+
+    '<div class="vctl"><button class="b" id="rotL" aria-label="Rotate left">&#8592;</button><button class="b" id="rotR" aria-label="Rotate right">&#8594;</button></div></div></div>'+
+    '<div class="side"><div class="ppx" id="ppPanel"><div class="ppx-logo">BIO-RAD</div><div class="ppx-body">'+KEYS+'<div class="ppx-mid"><div class="ppx-lcd off" id="ppLcd" aria-live="polite"></div>'+SOFT+'</div>'+PAD+'</div></div>'+
+    '<div class="tsmsg" id="scrMsg" aria-live="polite"></div>'+
+    '<div class="ctl"><b>Power</b><div class="row"><button class="b" id="ppPow">Power switch (back of the right side)</button></div>'+
+    '<b>Gel tank leads</b><label for="ppPair">Jack pair</label><select id="ppPair"><option value="L1">Left wing, top pair</option><option value="L2">Left wing, bottom pair</option><option value="R1">Right wing, top pair</option><option value="R2">Right wing, bottom pair</option></select>'+
+    '<label for="ppPol">Red lead goes into</label><select id="ppPol"><option value="ok">the red jack</option><option value="rev">the black jack</option></select>'+
+    '<div class="row"><button class="b" id="ppPlug">Plug in</button><button class="b" id="ppUnplug">Unplug</button></div></div>'+
+    '<div class="ctl"><b>Gel tank view (simplified)</b><canvas id="ppGel" width="340" height="170" style="width:100%;height:auto;border:2px solid #9aa7bd" role="img" aria-label="Side view of the gel in the tank, with the blue dye front and electrode bubbles"></canvas>'+
+    '<div class="modeinfo" id="ppGelTxt">One mini SDS-PAGE gel in running buffer. The tank is a placeholder until the gel tank lab is built.</div></div></div>'+
+    '</div></div>';
+    /* ---------- 3D model ---------- */
+    var B=70,OX=0;
+    var CR='linear-gradient(#f3f1ea,#e1ded3)',CRs='linear-gradient(90deg,#d8d5ca,#ebe8de 50%,#d8d5ca)',MINT='#5fcf9f',MINTd='#45b585';
+    var SMK='rgba(14,30,24,.93)';
+    function f(w,h,t,bg,inner,ex){return '<div class="face" style="width:'+w+'px;height:'+h+'px;margin:'+(-h/2)+'px 0 0 '+(-w/2)+'px;transform:'+t+';background:'+bg+';'+(ex||'')+'">'+(inner||'')+'</div>';}
+    function poly(pts,W,H){return 'clip-path:polygon('+pts.map(function(p){return (p[0]+W/2).toFixed(1)+'px '+(H-p[1]).toFixed(1)+'px';}).join(',')+');';}
+    function P(x0,x1,h0,h1,z0,z1,s){var cx=(x0+x1)/2,cy=B-(h0+h1)/2,cz=(z0+z1)/2,w=x1-x0,hh=h1-h0,d=z1-z0,o='';
+      if(s.fr)o+=f(w,hh,'translate3d('+cx+'px,'+cy+'px,'+z1+'px)',s.fr,s.frx);
+      if(s.bk)o+=f(w,hh,'translate3d('+cx+'px,'+cy+'px,'+z0+'px) rotateY(180deg)',s.bk);
+      if(s.lf)o+=f(d,hh,'translate3d('+x0+'px,'+cy+'px,'+cz+'px) rotateY(-90deg)',s.lf,s.lfx);
+      if(s.rt)o+=f(d,hh,'translate3d('+x1+'px,'+cy+'px,'+cz+'px) rotateY(90deg)',s.rt,s.rtx);
+      if(s.tp)o+=f(w,d,'translate3d('+cx+'px,'+(B-h1)+'px,'+cz+'px) rotateX(90deg)',s.tp,s.tpx);
+      if(s.bt)o+=f(w,d,'translate3d('+cx+'px,'+(B-h0)+'px,'+cz+'px) rotateX(-90deg)',s.bt,s.btx);
+      return o;}
+    function G(x,inner){return '<div style="position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:translateX('+x+'px)">'+inner+'</div>';}
+    function arch(xe,he,hc){return function(x){var u=x/xe;return he+(hc-he)*(1-u*u);};}
+    /* a curved top made of strips across x, spanning z0..z1 */
+    function roof(xe,yf,z0,z1,n,bg,innerAt){var o='',d=z1-z0,cz=(z0+z1)/2;
+      for(var i=0;i<n;i++){var xa=-xe+2*xe*i/n,xb=-xe+2*xe*(i+1)/n,ha=yf(xa),hb=yf(xb),dx=xb-xa,dy=-(hb-ha),len=Math.hypot(dx,dy)+2,ang=Math.atan2(dy,dx)*180/Math.PI;
+        o+=f(len,d,'translate3d('+((xa+xb)/2)+'px,'+(B-(ha+hb)/2)+'px,'+cz+'px) rotateZ('+ang.toFixed(2)+'deg) rotateX(90deg)',typeof bg==='function'?bg(i):bg,innerAt?innerAt(i):'');}
+      return o;}
+    function profile(xe,yf,n,bot){var pts=[[-xe,bot],[-xe,yf(-xe)]];for(var i=1;i<n;i++){var x=-xe+2*xe*i/n;pts.push([x,yf(x)]);}pts.push([xe,yf(xe)],[xe,bot]);return pts;}
+    /* --- console (cream front) --- */
+    var ZF=168,ZB=93,HX=137,hood=arch(HX,64,100);
+    function J(x,h,red){return '<i style="position:absolute;left:'+(x+HX-6.5)+'px;top:'+(100-h-6.5)+'px;width:13px;height:13px;border-radius:50%;box-sizing:border-box;'+(red?'background:radial-gradient(#140606 38%,#c9372c 41%,#b02a22 70%,#7d1d18);':'background:radial-gradient(#050505 40%,#1d1d1f 44%,#2b2b2e 70%,#0c0c0d);')+'box-shadow:0 0 0 1.5px #d9d6cb"></i>';}
+    function tri(x,h){return '<i style="position:absolute;left:'+(x+HX-5)+'px;top:'+(100-h-5)+'px;width:10px;height:9px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#222"><i style="position:absolute;inset:1.2px 1.4px .8px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#ece9e0"></i></i>';}
+    var JX={L1:[-121,-99,48],L2:[-121,-99,27],R1:[99,121,48],R2:[99,121,27]};/* [black x, red x, height] for each jack pair */
+    var wingFace='<div style="position:absolute;inset:0">'+
+      '<i style="position:absolute;left:0;width:56px;top:'+(100-38)+'px;height:1.5px;background:#c9c5b8"></i><i style="position:absolute;right:0;width:56px;top:'+(100-38)+'px;height:1.5px;background:#c9c5b8"></i>'+
+      '<i style="position:absolute;left:0;width:56px;top:'+(100-58)+'px;height:1.5px;background:#c9c5b8"></i><i style="position:absolute;right:0;width:56px;top:'+(100-58)+'px;height:1.5px;background:#c9c5b8"></i>'+
+      J(-121,48,0)+J(-99,48,1)+J(-121,27,0)+J(-99,27,1)+J(99,48,0)+J(121,48,1)+J(99,27,0)+J(121,27,1)+tri(-110,37)+tri(110,37)+'</div>';
+    var conFront=f(2*HX,100,'translate3d(0,'+(B-50)+'px,'+ZF+'px)',CR,wingFace,poly(profile(HX,hood,14,14),2*HX,100));
+    var conBack=f(2*HX,100,'translate3d(0,'+(B-50)+'px,'+ZB+'px) rotateY(180deg)',CRs,'',poly(profile(HX,hood,14,20),2*HX,100));
+    var conTop=roof(HX,hood,ZB,ZF,10,function(i){return i===7?CR:CR;},function(i){return i===7?'<span style="position:absolute;left:2px;top:20px;font:italic 700 6px/1.05 Georgia,serif;color:rgba(0,0,0,.16);transform:rotate(-90deg) translate(-20px,8px);white-space:nowrap">PowerPac<br>Universal</span>':'';});
+    var conSides=P(-HX,HX,14,64,ZB,ZF,{lf:CRs,rt:CRs});
+    /* raised centre keypad plate */
+    var PX=82,plate=arch(PX,74,97),ZP=ZF+7;
+    function key(x,y,w,h,k,html,cls){return '<span data-k="'+k+'" style="position:absolute;left:'+(x-w/2)+'px;top:'+(y-h/2)+'px;width:'+w+'px;height:'+h+'px;border-radius:50%;box-sizing:border-box;border:.8px solid #3a3a3a;background:radial-gradient(ellipse at 50% 30%,#fbfaf6,#d9d6cb);display:flex;align-items:center;justify-content:center;font:700 4.2px/1 Arial,sans-serif;color:'+(cls||'#222')+';cursor:pointer">'+html+'</span>';}
+    var pl='<div style="position:absolute;inset:0">'+
+      '<i style="position:absolute;left:58px;top:7px;width:48px;height:12px;border-radius:6px;background:#3fa877;color:#fff;font:italic 900 7.2px/12px Arial,sans-serif;text-align:center;letter-spacing:.2px">BIO-RAD</i>'+
+      '<i style="position:absolute;left:44px;top:27px;width:70px;height:36px;border-radius:2px;background:#d8d5cb;box-shadow:inset 0 0 0 1px #b4b0a4"></i>'+
+      '<div id="ppLcd3" class="ppx-lcd off" style="position:absolute;left:49px;top:31px;width:256px;transform-origin:0 0;transform:scale(.234);border:0"></div>'+
+      key(28,36,20,12,'RUN','<svg viewBox="0 0 24 24" width="8" height="8"><g fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><circle cx="15" cy="4" r="1.6" fill="#111"/><path d="M8 9l4-2 3 3 3 1M12 7l-2 6 4 3-1 5M10 13l-4 6"/></g></svg>')+
+      key(28,52,20,12,'STOP','<b style="font-size:4px">&#9711;/&#8962;</b>')+'<i style="position:absolute;left:16px;top:59.5px;font:3.2px Arial;color:#444">stop/home</i>'+
+      key(28,76,20,12,'SETUP','<b style="font-size:5px">&#128295;&#xFE0E;</b>')+'<i style="position:absolute;left:22px;top:83px;font:3.2px Arial;color:#444">setup</i>'+
+      key(57,71,17,9,'S1','^')+key(79,71,17,9,'S2','^')+key(101,71,17,9,'S3','^');
+    var kx=[124,139,154],ky=[33,43,53,63];
+    KP.forEach(function(k,i){pl+=key(kx[i%3],ky[Math.floor(i/3)],14,8.5,k[0],k[0]+(k[1]?'<small style="font-size:2.4px;font-weight:400">'+k[1]+'</small>':''),k[0]==='EDIT'?'#2e9d8f':null);});
+    pl+=key(124,74,14,8.5,'DN','&#9660;')+key(139,74,14,8.5,'UP','&#9650;')+'<i style="position:absolute;left:149px;top:81px;width:10px;height:5px;background:#111"></i></div>';
+    var plFront=f(2*PX,97,'translate3d(0,'+(B-97/2)+'px,'+ZP+'px)','linear-gradient(#f5f3ec,#e6e3d9)',pl,poly(profile(PX,plate,10,2),2*PX,97));
+    var plSides=P(-PX,PX,2,74,ZF,ZP,{lf:'#d6d3c8',rt:'#d6d3c8',bt:'#cfccc0'})+roof(PX,plate,ZF,ZP,8,'#ebe8df');
+    /* --- smoked green cover over the electronics --- */
+    var ZR=-170,CX=133,cov=arch(CX,58,86);
+    var comp='<div style="position:absolute;inset:0;opacity:.85">'+
+      [[30,40,26,16],[64,44,16,20],[96,40,22,16],[40,120,30,22],[90,140,18,14],[150,60,30,20],[190,110,22,26],[210,40,16,30],[130,190,40,18],[60,210,18,14],[200,200,26,16],[160,150,14,10],[110,90,10,8],[30,170,14,24]].map(function(r){return '<i style="position:absolute;left:'+r[0]+'px;top:'+r[1]+'px;width:'+r[2]+'px;height:'+r[3]+'px;background:#43c97f;border-radius:2px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)"></i>';}).join('')+
+      '<i style="position:absolute;left:12px;right:12px;top:100px;height:2px;background:rgba(80,220,140,.35)"></i><i style="position:absolute;left:140px;top:20px;width:2px;height:220px;background:rgba(80,220,140,.3)"></i></div>';
+    var pcb=f(250,250,'translate3d(0,'+(B-32)+'px,'+((ZR+ZB)/2+4)+'px) rotateX(90deg)','#0d2a1d',comp,'backface-visibility:visible;');
+    var covTop=roof(CX,cov,ZR,ZB,10,function(i){return 'linear-gradient(90deg,'+SMK+','+(i%2?'rgba(22,44,34,.9)':'rgba(18,38,30,.9)')+')';});
+    var fanGrille='<div style="position:absolute;right:28px;top:12px;width:42px;height:42px;border-radius:50%;background:repeating-radial-gradient(circle,#2a6b48 0 2px,#0b1d15 2px 5px);box-shadow:0 0 0 2px #1d3a2c"><i style="position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#3a8a5f"></i></div>';
+    var inlet='<div style="position:absolute;left:30px;top:16px;width:28px;height:22px;border-radius:3px;background:#2a2c30;box-shadow:0 0 0 2px #6c7077"><i style="position:absolute;left:4px;top:4px;width:14px;height:9px;border-radius:2px;background:#060607;clip-path:polygon(18% 0,82% 0,100% 30%,100% 100%,0 100%,0 30%)"></i></div>';
+    var covBack=f(2*CX,62,'translate3d(0,'+(B-24-31)+'px,'+ZR+'px) rotateY(180deg)',SMK,fanGrille+inlet,poly(profile(CX,function(x){return cov(x)-24;},10,0),2*CX,62));
+    var sideTint='linear-gradient(180deg,rgba(18,40,30,.94),rgba(10,24,18,.95) 85%,#46c98a 85.5%,#46c98a 88%,rgba(10,24,18,.95) 88.5%)';
+    var covSides=P(-CX,CX,22,58,ZR,ZB,{lf:sideTint,rt:sideTint});
+    /* --- cream base with the green half-moon runner on each side --- */
+    var ZFb=160,BX=136;
+    function runnerH(z){var u=(z-(ZR+ZFb)/2)/((ZFb-ZR)/2);return 9*(1-u*u);}/* lift of the arch along the depth */
+    function sideBand(x,sign){var D=ZFb-ZR,pts=[],i,n=14;
+      for(i=0;i<=n;i++){var z=ZR+D*i/n;pts.push([ (z-(ZR+ZFb)/2)*sign, runnerH(z)+6]);}
+      var top=[[(ZFb-(ZR+ZFb)/2)*sign,24],[(ZR-(ZR+ZFb)/2)*sign,24]];
+      var cream=f(D,26,'translate3d('+x+'px,'+(B-13)+'px,'+((ZR+ZFb)/2)+'px) rotateY('+(sign*90)+'deg)',CRs,'',poly(pts.concat(top),D,26));
+      var g=[];for(i=0;i<=n;i++){var z2=ZR+D*i/n;g.push([(z2-(ZR+ZFb)/2)*sign,runnerH(z2)+7]);}
+      for(i=n;i>=0;i--){var z3=ZR+D*i/n;g.push([(z3-(ZR+ZFb)/2)*sign,Math.max(0,runnerH(z3)-1)]);}
+      var green=f(D+6,26,'translate3d('+(x+sign*2.5)+'px,'+(B-13)+'px,'+((ZR+ZFb)/2)+'px) rotateY('+(sign*90)+'deg)',MINT,'',poly(g,D+6,26)+'box-shadow:inset 0 -2px 0 '+MINTd+';');
+      return cream+green;}
+    var swId='<div id="ppSw3d" title="Power switch" style="position:absolute;left:14px;top:5px;width:12px;height:12px;background:#151517;border-radius:1.5px;cursor:pointer;box-shadow:inset 0 0 0 1.5px #2c2d30"><i id="ppSwRock" style="position:absolute;left:2px;right:2px;top:2px;height:4px;background:#2c2d31"></i></div>';
+    var baseSides=sideBand(-BX,-1)+sideBand(BX,1);
+    /* power switch: a black square on the right-hand cream band, near the back */
+    var swFace=f(20,18,'translate3d('+(BX+0.6)+'px,'+(B-15)+'px,'+(ZR+14)+'px) rotateY(90deg)','transparent',swId,'backface-visibility:hidden;');
+    var base=P(-BX,BX,6,24,ZR,ZFb,{bk:CRs,bt:'#e4e1d6',btx:'<i style="position:absolute;left:60px;top:70px;width:34px;height:10px;background:#d8d5c9;border:1px solid #bdb9ac"></i><i style="position:absolute;left:66px;top:220px;width:34px;height:10px;background:#d8d5c9;border:1px solid #bdb9ac"></i><i style="position:absolute;left:150px;top:120px;width:70px;height:40px;background:#cfcfcf;opacity:.7"></i>'})+baseSides+swFace+
+      P(-BX-4,-96,0,14,ZFb-14,ZF+2,{fr:MINT,lf:MINTd,rt:MINTd,tp:MINT})+P(96,BX+4,0,14,ZFb-14,ZF+2,{fr:MINT,lf:MINTd,rt:MINTd,tp:MINT})+
+      P(-96,96,4,14,ZFb,ZF,{fr:CR});
+    var ppu=G(OX,base+pcb+covSides+covTop+covBack+conBack+conSides+conTop+conFront+plFront+plSides+'<div id="ppPlugs" style="position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d"></div>');
+    /* --- placeholder gel tank (clear box, buffer, green core, lid with two leads) --- */
+    var TX0=-330,TX1=-220,TZ0=-60,TZ1=40,TH=128,clr='rgba(225,238,248,.28)';
+    var tank=P(TX0,TX1,0,TH,TZ0,TZ1,{fr:clr,bk:clr,lf:clr,rt:clr,bt:'rgba(200,215,230,.5)'})+
+      P(TX0+3,TX1-3,2,96,TZ0+3,TZ1-3,{fr:'rgba(110,170,225,.32)',tp:'rgba(130,185,235,.38)',lf:'rgba(110,170,225,.3)',rt:'rgba(110,170,225,.3)'})+
+      P(TX0+18,TX1-18,10,108,8,32,{fr:'rgba(60,180,120,.55)',bk:'rgba(60,180,120,.5)',lf:'rgba(50,150,100,.6)',rt:'rgba(50,150,100,.6)',tp:'rgba(70,190,130,.6)'})+
+      P(TX0-4,TX1+4,TH,TH+10,TZ0-4,TZ1+4,{fr:'rgba(210,225,235,.75)',bk:'rgba(210,225,235,.7)',lf:'rgba(200,215,225,.75)',rt:'rgba(200,215,225,.75)',tp:'rgba(230,238,245,.8)'})+
+      P(-258,-250,TH+10,TH+18,-14,-6,{fr:'#c9372c',lf:'#a52a22',rt:'#a52a22',tp:'#d84a3e'})+P(-308,-300,TH+10,TH+18,-14,-6,{fr:'#1b1b1d',lf:'#111',rt:'#111',tp:'#2a2a2d'});
+    var cub=document.getElementById('cub');cub.innerHTML=ppu+tank+'<div id="ppCables" style="position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d"></div>';
+    /* a cable segment between two 3D points (x, height, z), drawn as two crossed strips */
+    function seg(a,b,t,col){var dx=b[0]-a[0],dy=-(b[1]-a[1]),dz=b[2]-a[2],h=Math.hypot(dx,dz),L=Math.hypot(h,dy)+t*.6,th=Math.atan2(-dz,dx)*180/Math.PI,ph=Math.atan2(dy,h)*180/Math.PI;
+      var m='translate3d('+((a[0]+b[0])/2)+'px,'+(B-(a[1]+b[1])/2)+'px,'+((a[2]+b[2])/2)+'px) rotateY('+th.toFixed(2)+'deg) rotateZ('+ph.toFixed(2)+'deg)';
+      return f(L,t,m,col,'','backface-visibility:visible;border-radius:'+t+'px;')+f(L,t,m+' rotateX(90deg)',col,'','backface-visibility:visible;border-radius:'+t+'px;');}
+    function drawLeads(){
+      var pl=document.getElementById('ppPlugs'),cb=document.getElementById('ppCables');if(!pl||!cb)return;
+      if(!S.lead){pl.innerHTML='';cb.innerHTML='';return;}
+      var j=JX[S.lead.pair],bx=j[0],rx=j[1],hy=j[2],o='',c='';
+      /* red cable starts at the red post on the lid, black at the black post */
+      var redTo=S.lead.rev?bx:rx,blkTo=S.lead.rev?rx:bx;
+      [[redTo,'#c9372c','#a52a22',[-254,TH+18,-10]],[blkTo,'#1c1c1f','#0f0f10',[-304,TH+18,-10]]].forEach(function(q,i){
+        o+=P(q[0]-4,q[0]+4,hy-4,hy+4,ZF,ZF+18,{fr:q[1],lf:q[2],rt:q[2],tp:q[1],bt:q[2]});
+        var X=q[0]+OX,s=q[3],dz=i*7,y0=TH+34+i*4;
+        var pts=[s,[s[0],y0,s[2]],[s[0]+30,y0-6,s[2]+60],[s[0]+70,8,ZF+30+dz],[X,4+i*2,ZF+38+dz],[X,hy-6,ZF+30],[X,hy,ZF+18]];
+        for(var k=0;k<pts.length-1;k++)c+=seg(pts[k],pts[k+1],3.2,q[1]);
+      });
+      pl.innerHTML=o;cb.innerHTML=c;}
+    /* ---------- state ---------- */
+    var S={rot:-32,tilt:-16,on:false,scr:'off',sub:'const',mode:'V',V:0,A:2500,W:500,field:null,tmode:'UNTIMED',T:0,VH:0,mcur:0,lead:null,
+      run:null,end:null,front:0,warned:{},endKind:'',
+      seen:{rot:false,leads:false,power:false,manual:false,volts:false,time:false,run:false,watch:false,done:false,ask:false,exit:false,off:false}};
+    window.__PPU=S;
+    var scene=document.getElementById('scene'),v3=document.getElementById('v3d'),msg=document.getElementById('scrMsg');
+    function paint(){scene.style.transform='rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}paint();
+    var drag=null;
+    v3.addEventListener('pointerdown',function(e){if(e.target.closest('button,[data-k],#ppSw3d'))return;drag={x:e.clientX,y:e.clientY,r:S.rot,t:S.tilt};v3.setPointerCapture(e.pointerId);});
+    v3.addEventListener('pointermove',function(e){if(!drag)return;S.rot=drag.r+(e.clientX-drag.x)*0.6;S.tilt=Math.max(-70,Math.min(-4,drag.t-(e.clientY-drag.y)*0.4));look();paint();});
+    v3.addEventListener('pointerup',function(){drag=null;});v3.addEventListener('pointercancel',function(){drag=null;});
+    document.getElementById('rotL').onclick=function(){S.rot-=30;look();paint();};
+    document.getElementById('rotR').onclick=function(){S.rot+=30;look();paint();};
+    function look(){var r=((S.rot%360)+360)%360;if(!S.seen.rot&&r>210&&r<320){S.seen.rot=true;say('That black square near the back of the right side is the power switch.');upd();}}
+    function say(t){msg.textContent=t;}
+    /* ---------- LCD ---------- */
+    var MAX={V:500,A:2500,W:500},UNIT={V:'V',A:'mA',W:'W'};
+    function esc(s){return String(s);}
+    function L(top,html,cls,ex){return '<div class="ll'+(cls?' '+cls:'')+'" style="top:'+top+'%;'+(ex||'')+'">'+html+'</div>';}
+    function sk(a,b,c){return '<div class="lsk"><span>'+(a||'')+'</span><span>'+(b||'')+'</span><span>'+(c||'')+'</span></div>';}
+    function p2(n){return (n<10?'0':'')+n;}
+    function hm(min){min=Math.floor(min+1e-6);return p2(Math.floor(min/60))+':'+p2(min%60);}
+    function stamp(d){return p2(d.getMonth()+1)+'/'+p2(d.getDate())+'/'+String(d.getFullYear()).slice(-2)+' '+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());}
+    function others(){return ['V','A','W'].filter(function(x){return x!==S.mode;});}
+    function timeTxt(){return S.tmode==='UNTIMED'?'UNTIMED':S.tmode==='HRS'?p2(Math.floor(S.T/100))+':'+p2(S.T%100)+' HRS':String(S.VH)+' VHRS';}
+    function fld(k,html){return S.field===k?'<b class="cur">'+html+'</b>':html;}
+    function lcd(){
+      if(!S.on)return '';
+      var o='',r=S.run,s=S.scr;
+      if(s==='boot')return L(28,'FW Version: 1.27','c')+L(48,'Serial No. 000000','c');
+      if(s==='home')return L(30,'SELECT MODE','c')+sk('MANUAL','','METHODS');
+      if(s==='methods'){var top=Math.max(0,Math.min(6,S.mcur-1));o=L(4,'METHOD LIST');
+        for(var i=0;i<3;i++){var n=top+i;o+=L(22+i*17,(n===S.mcur?'*':'&nbsp;')+' ... EMPTY '+(n+1)+' ...');}
+        return o+sk('OPEN','DELETE','NEW');}
+      if(s==='edit'){var oth=others(),t=S.sub==='const'?'EDIT CONSTANT':S.sub==='limits'?'EDIT LIMITS':'EDIT TIME';
+        o=L(3,t,'c')+L(17,fld(S.mode,S[S.mode])+'<u>'+UNIT[S.mode]+'</u>','big')+
+          L(19,fld(oth[0],S[oth[0]])+' '+UNIT[oth[0]],'r')+L(36,fld(oth[1],S[oth[1]])+' '+UNIT[oth[1]],'r')+
+          L(58,'TIME: '+fld('T',timeTxt()));
+        if(S.sub==='const')o+=sk('CONSTV','CONSTA','CONSTW');
+        else if(S.sub==='limits')o+=sk((S.mode==='V'?'CONST':'LIMIT')+'V',(S.mode==='A'?'CONST':'LIMIT')+'A',(S.mode==='W'?'CONST':'LIMIT')+'W');
+        else o+=sk('HRS','VHRS','UNTIMED');
+        return o;}
+      if(s==='run'){var big=S.mode==='V'?Math.round(r.v):S.mode==='A'?Math.round(r.i):Math.round(r.w),oth2=others().map(function(k){return {V:Math.round(r.v),A:Math.round(r.i),W:Math.round(r.w)}[k]+' '+UNIT[k];});
+        var tl=S.tmode==='HRS'?hm(r.t)+'/'+hm(Math.floor(S.T/100)*60+S.T%100)+' HRS':S.tmode==='VHRS'?Math.floor(r.vh)+'/'+S.VH+' VH':hm(r.t)+' HRS';
+        return L(3,'RUN','inv')+L(17,big+'<u>'+UNIT[S.mode]+'</u>','big')+L(19,oth2[0],'r')+L(36,oth2[1],'r')+L(62,tl)+sk('','','PAUSE');}
+      if(s==='paused'||s==='end'||s==='error'){
+        if(s==='error')return L(6,'ERROR STOP: CODE 01')+L(24,'NOLOAD DETECTED')+L(44,'CORRECT AND CONTINUE')+L(62,'RUN PAUSED')+sk('','','CONTINUE');
+        var e=S.end;o=L(4,s==='paused'?'RUN PAUSED AT:':'RUN '+S.endKind+' AT:')+L(21,stamp(e.at))+
+          L(40,'<span>'+Math.round(e.v)+'V</span><span>'+Math.round(e.i)+'mA</span><span>'+Math.round(e.w)+'W</span>','sp')+
+          L(59,'Time: '+hm(e.t)+' Vh: '+('00000'+Math.floor(e.vh)).slice(-5));
+        return o+(s==='paused'?sk('EDIT','','CONTINUE'):sk('RERUN','','EXIT'));}
+      return '';}
+    function render(){var h=lcd();['ppLcd','ppLcd3'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.classList.toggle('off',!S.on);el.innerHTML=h;});}
+    /* ---------- run physics (placeholder load: one mini gel, about 35 mA at 200 V at the start) ---------- */
+    var SPEED=1;/* simulated minutes per real second */
+    function loadR(t){return 5714*(1+0.6*Math.min(t,70)/35);}
+    function operate(r){
+      var R=S.lead?loadR(r.t):Infinity,ramp=Math.min(1,r.ramp/1.5),v;
+      if(S.mode==='V')v=S.V;else if(S.mode==='A')v=S.A/1000*R;else v=Math.sqrt(S.W*R);
+      if(S.mode!=='V')v=Math.min(v,S.V);
+      if(R<Infinity){if(S.mode!=='A')v=Math.min(v,S.A/1000*R);if(S.mode!=='W')v=Math.min(v,Math.sqrt(S.W*R));}
+      v=Math.min(v,500)*ramp;if(!isFinite(v))v=500*ramp;
+      r.v=v;r.i=R<Infinity?v/R*1000:0;r.w=r.v*r.i/1000;}
+    function goodSet(){return S.mode==='V'&&S.V===200;}
+    function goodTime(){return S.tmode==='HRS'&&S.T===35;}
+    function startRun(fresh){
+      if(fresh||!S.run)S.run={t:0,vh:0,v:0,i:0,w:0,ramp:0,noload:0};
+      S.run.ramp=0;S.run.noload=0;S.scr='run';S.field=null;
+      if(S.lead){S.seen.run=true;}
+      figAct('up',S.lead?'Running!':null,1500);render();upd();}
+    function endRun(kind){var r=S.run;S.end={at:new Date(),v:r.v,i:r.i,w:r.w,t:r.t,vh:r.vh};S.endKind=kind;S.scr='end';
+      if(kind==='COMPLETED'&&S.lead&&!S.lead.rev&&goodSet()&&goodTime()&&S.seen.watch){S.seen.done=true;
+        setTimeout(function(){askVh();},700);}
+      else if(kind==='COMPLETED')say('Run completed. To pass this lab, run 200 V constant for 35 minutes with the leads the right way round.');
+      render();upd();}
+    function pauseRun(){var r=S.run;S.end={at:new Date(),v:r.v,i:r.i,w:r.w,t:r.t,vh:r.vh};S.scr='paused';render();}
+    setInterval(function(){
+      if(!st.isConnected)return;
+      var r=S.run;if(!S.on||S.scr!=='run'||!r){drawGel();return;}
+      var dt=0.1;r.ramp+=dt;operate(r);
+      var dm=dt*SPEED*(r.ramp>=1.5?1:0.3);r.t+=dm;r.vh+=r.v*dm/60;
+      if(!S.lead){r.noload+=dt;if(r.noload>3){S.scr='error';S.end={at:new Date(),v:r.v,i:0,w:0,t:r.t,vh:r.vh};say('ERROR STOP CODE 01: no load. No current is flowing because nothing is plugged into the output jacks.');figAct('down','No current!',2000);render();return;}}
+      else{
+        var k=r.v/200*dm/35;S.front+=S.lead.rev?-k*1.2:k;
+        if(S.lead.rev&&S.front<-0.08&&!S.warned.rev){S.warned.rev=true;figAct('nerv','The dye is going UP! Leads reversed!',5200);say('The dye front is moving up and out of the wells. The leads are reversed: red must go into red, black into black. Stop the run, turn off the power, swap the leads, and start again.');}
+        if(!S.lead.rev&&r.i>1&&r.t>=5&&!S.seen.watch){S.seen.watch=true;say('Current is flowing and the dye front is moving down. Bubbles at the electrodes are normal.');upd();}
+        if(S.front>1.1&&!S.warned.off){S.warned.off=true;figAct('nerv','The dye is running off the gel!',4200);say('The dye front has reached the bottom of the gel. Stop the run now or the smallest proteins run out into the buffer.');}
+      }
+      if(S.tmode==='HRS'&&r.t>=Math.floor(S.T/100)*60+S.T%100&&S.T>0){r.t=Math.floor(S.T/100)*60+S.T%100;endRun('COMPLETED');return;}
+      if(S.tmode==='VHRS'&&S.VH>0&&r.vh>=S.VH){endRun('COMPLETED');return;}
+      render();drawGel();
+    },100);
+    /* ---------- keys ---------- */
+    function digit(d){
+      if(S.scr!=='edit')return;
+      if(!S.field){say(S.sub==='time'?'Press the soft key under HRS (or VHRS) first, then type the time.':'Press the soft key under CONSTV first, then type the voltage.');return;}
+      if(S.field==='T'){
+        if(S.tmode==='HRS'){var s=('0000'+S.T).slice(-4)+d;S.T=parseInt(s.slice(-4),10);}
+        else{var nv=S.VH*10+d;if(nv>99999){say('The volt-hour limit is 99,999.');return;}S.VH=nv;}
+      }else{var v=S[S.field]*10+d;if(v>MAX[S.field]){say('The maximum is '+MAX[S.field]+' '+UNIT[S.field]+'.');return;}S[S.field]=v;}
+      checkSet();render();}
+    function checkSet(){
+      if(!S.seen.volts&&goodSet()){S.seen.volts=true;say('200 V constant voltage is set.');}
+      if(!S.seen.time&&goodTime()&&S.seen.volts){S.seen.time=true;say('A 35 minute timed run is set. Press the run key to start.');}
+      upd();}
+    function press(k){
+      if(!S.on){say('The screen is blank because the power is off. The switch is on the back of the right side.');return;}
+      if(S.scr==='boot')return;
+      if(k==='SETUP'&&S.scr!=='run'){say('Setup (clock, alarms, no-load and rapid-change detection, contrast) is not available in this practice lab yet.');return;}
+      if(/^[0-9]$/.test(k)){digit(+k);return;}
+      var s=S.scr;
+      if(s==='home'){
+        if(k==='S1'){S.scr='edit';S.sub='const';S.field=null;S.seen.manual=true;say('Manual mode: EDIT CONSTANT. Press the soft key under CONSTV, then type the voltage.');}
+        else if(k==='S3'){S.scr='methods';say('METHOD LIST: all 9 slots are empty until a method is saved. Press stop/home to go back.');}
+        else if(k==='RUN')say('Choose MANUAL (or a saved method) first.');
+      }else if(s==='methods'){
+        if(k==='UP')S.mcur=Math.max(0,S.mcur-1);else if(k==='DN')S.mcur=Math.min(8,S.mcur+1);
+        else if(k==='STOP'){S.scr='home';say('Back to SELECT MODE.');}
+        else if(/^S/.test(k))say('Building and saving methods is not available in this practice lab yet. Press stop/home, then MANUAL.');
+      }else if(s==='edit'){
+        if(k==='S1'||k==='S2'||k==='S3'){var p=['V','A','W'][+k.slice(1)-1];
+          if(S.sub==='const'){if(S.mode!==p){S.mode=p;S.V=500;S.A=2500;S.W=500;S[p]=0;}S.field=p;say('Type the constant '+UNIT[p]+' value on the keypad.');}
+          else if(S.sub==='limits'){S.field=p;say(S.mode===p?'This is the constant value.':'Type the '+UNIT[p]+' limit. The unit switches over automatically if the run hits it.');}
+          else{S.tmode=['HRS','VHRS','UNTIMED'][+k.slice(1)-1];S.field=S.tmode==='UNTIMED'?null:'T';if(S.tmode==='HRS')say('Type the run time as hours and minutes: 0 0 3 5 is 35 minutes.');else if(S.tmode==='VHRS')say('Type the volt-hours at which the run should stop.');else say('Untimed: the run goes until you stop it.');}
+          checkSet();}
+        else if(k==='EDIT'){S.sub=S.sub==='const'?'limits':S.sub==='limits'?'time':'const';S.field=null;}
+        else if(k==='CE'){if(S.field==='T'){if(S.tmode==='HRS')S.T=0;else S.VH=0;}else if(S.field)S[S.field]=0;checkSet();}
+        else if(k==='RUN'){
+          var cv=S[S.mode],mn={V:10,A:10,W:1}[S.mode];
+          if(cv<mn){say('Set the constant value first (at least '+mn+' '+UNIT[S.mode]+').');return;}
+          if(S.tmode==='HRS'&&(S.T===0||S.T%100>59)){say('Set a valid time (minutes 00 to 59), or choose UNTIMED.');return;}
+          startRun(!S.resume);S.resume=false;
+          if(!S.lead)say('Running, but nothing is plugged into the jacks, so no current can flow.');
+          else if(S.lead.rev)say('Running.');
+          else say(goodSet()&&goodTime()?'Running at 200 V. Watch the mA and the gel view.':'Running. (This lab asks for 200 V constant for 35 minutes.)');}
+        else if(k==='STOP'){S.scr='home';S.resume=false;S.field=null;}
+      }else if(s==='run'){
+        if(k==='S3'||k==='RUN'){pauseRun();say('Paused: the output is off. Press CONTINUE (or the run key) to resume.');}
+        else if(k==='STOP'){endRun('TERMINATED');say('Run terminated. RERUN starts it again, EXIT goes home.');}
+      }else if(s==='paused'){
+        if(k==='S3'||k==='RUN'){S.scr='run';S.run.ramp=0;say('Resumed.');}
+        else if(k==='S1'){S.scr='edit';S.sub='const';S.resume=true;say('Edit the values, then press the run key to resume.');}
+        else if(k==='STOP'){endRun('TERMINATED');say('Run terminated.');}
+      }else if(s==='error'){
+        if(k==='S3'||k==='RUN'){S.scr='run';S.run.ramp=0;S.run.noload=0;say(S.lead?'Continuing with the leads plugged in.':'Still no load: plug the gel tank leads in first.');}
+        else if(k==='STOP'){endRun('TERMINATED');}
+      }else if(s==='end'){
+        if(k==='S1'){S.front=S.lead&&!S.lead.rev?0:S.front;S.warned={};startRun(true);say('Rerun started.');}
+        else if(k==='S3'||k==='STOP'){var wasDone=S.endKind==='COMPLETED'&&S.seen.done;S.scr='home';if(FIG.ask)figAskClose();
+          if(wasDone&&S.seen.ask){S.seen.exit=true;say('Back home. Now switch the power off, then unplug the leads.');}
+          else if(wasDone)say('Answer the scientist first, then press EXIT. (Press RERUN to see the result screen again? It starts a new run, so answer from memory: it was about '+Math.floor(S.end.vh)+' Vh.)');}
+      }
+      render();upd();}
+    function askVh(){figAskOpen('Run done! How many volt-hours (Vh) did it use?',function(v,fk){
+      var a=parseFloat(v),tru=Math.floor(S.end.vh);if(isNaN(a)){fk.textContent='Type the Vh number from the screen.';return{};}
+      if(Math.abs(a-tru)<=2){S.seen.ask=true;figAct('cheer','Yes, '+tru+' Vh!',3500);say('Correct: about '+tru+' Vh (200 V x 35/60 h). Write it in your notebook with the voltage and time. Now press EXIT.');upd();return{done:true};}
+      fk.textContent='Not quite. Read the number after Vh: on the RUN COMPLETED screen.';figAct('down',null,1500);return{};});}
+    [].forEach.call(document.querySelectorAll('#ppPanel [data-k]'),function(b){b.addEventListener('click',function(){press(b.dataset.k);});});
+    cub.addEventListener('click',function(e){var t=e.target.closest('[data-k]');if(t){press(t.dataset.k);return;}if(e.target.closest('#ppSw3d'))power();});
+    /* ---------- power and leads ---------- */
+    function power(){
+      if(S.on&&(S.scr==='run')){say('Stop the run first with stop/home. Never switch off in the middle of a run.');return;}
+      S.on=!S.on;var rk=document.getElementById('ppSwRock');if(rk)rk.style.top=S.on?'6px':'2px';
+      if(S.on){S.scr='boot';S.field=null;render();if(S.lead)S.seen.power=true;else say('Power on. (Tip: plug the leads in before you switch on.)');
+        if(S.lead)say('Power on. It shows the firmware version and serial number first.');
+        setTimeout(function(){if(S.on&&S.scr==='boot'){S.scr='home';render();if(!S.lead)S.seen.power=true;upd();}},1800);}
+      else{S.scr='off';S.run=null;if(FIG.ask)figAskClose();if(S.seen.exit)say('Power off. Now unplug the leads.');else say('Power off.');}
+      render();upd();}
+    document.getElementById('ppPow').onclick=power;
+    document.getElementById('ppPlug').onclick=function(){
+      if(S.on&&(S.scr==='run'))return say('Never plug or unplug leads while a run is on. Stop the run first.');
+      S.lead={pair:document.getElementById('ppPair').value,rev:document.getElementById('ppPol').value==='rev'};S.front=0;S.warned={};
+      if(!S.seen.leads&&!S.on)S.seen.leads=true;
+      say(S.lead.rev?'Leads plugged in.':'Leads plugged in: red into red, black into black.'+(S.on?' (Best practice: plug in before you switch the power on.)':''));
+      if(S.on&&!S.seen.leads)S.seen.leads=true;
+      drawLeads();upd();};
+    document.getElementById('ppUnplug').onclick=function(){
+      if(!S.lead)return say('Nothing is plugged in.');
+      if(S.on&&S.scr==='run')return say('Never unplug leads while a run is on. Stop the run first.');
+      if(S.on)say('Switch the power off first, then unplug. That is the safe order.');
+      else{if(S.seen.exit)S.seen.off=true;say(S.seen.off?'Unplugged with the power off. That is the safe order. Lab complete!':'Leads unplugged.');}
+      S.lead=null;drawLeads();upd();};
+    /* ---------- gel view ---------- */
+    var gc=document.getElementById('ppGel'),gx=gc.getContext('2d'),bub=[];
+    function drawGel(){
+      if(!gc.isConnected)return;var W=340,H=170;gx.clearRect(0,0,W,H);
+      gx.fillStyle='#dceaf6';gx.fillRect(0,0,W,H);
+      gx.fillStyle='#bcd8ef';gx.fillRect(10,10,W-20,H-20);
+      var gl=110,gw=120,gt=30,gh=110;gx.fillStyle='#eef1f4';gx.fillRect(gl-6,gt-14,gw+12,gh+18);
+      gx.fillStyle='#e3e6df';gx.fillRect(gl,gt,gw,gh);
+      for(var i=0;i<10;i++){gx.fillStyle='#c7cbc1';gx.fillRect(gl+4+i*11.6,gt,7,10);}
+      var running=S.on&&S.scr==='run'&&S.run&&S.run.i>1,f=S.front;
+      var y=gt+10+Math.max(-0.4,Math.min(1.08,f))*(gh-12);
+      if(S.lead||f!==0){gx.fillStyle='rgba(40,80,200,'+(f>1.08||f<-0.3?0.25:0.85)+')';for(var j=0;j<10;j++)gx.fillRect(gl+4+j*11.6,y-2,7,4);}
+      var top=S.lead&&S.lead.rev?'+ anode (leads reversed)':'− cathode (black)',bot=S.lead&&S.lead.rev?'− cathode':'+ anode (red)';
+      gx.fillStyle='#1f3a6b';gx.font='bold 11px Arial';gx.fillText(top,14,22);gx.fillText(bot,14,H-14);
+      gx.strokeStyle='#8a8f96';gx.lineWidth=2;gx.beginPath();gx.moveTo(30,30);gx.lineTo(W-30,30);gx.moveTo(30,H-28);gx.lineTo(W-30,H-28);gx.stroke();
+      if(running&&!still){var cath=S.lead.rev?H-28:30,an=S.lead.rev?30:H-28;
+        for(var b=0;b<3;b++)bub.push({x:30+Math.random()*(W-60),y:cath,r:1+Math.random()*1.5});
+        if(Math.random()<.6)bub.push({x:30+Math.random()*(W-60),y:an,r:1+Math.random()*1.2});}
+      bub=bub.filter(function(q){q.y-=1.5;return q.y>12&&bub.length<160;});
+      gx.strokeStyle='rgba(255,255,255,.9)';gx.lineWidth=1;bub.forEach(function(q){gx.beginPath();gx.arc(q.x,q.y,q.r,0,6.3);gx.stroke();});
+      var txt=document.getElementById('ppGelTxt');
+      if(txt)txt.textContent=!S.lead?'Nothing is plugged in. The tank is a placeholder until the gel tank lab is built.':S.lead.rev?'Leads reversed: proteins and dye move up, out of the gel.':f>=1?'Dye front at the bottom of the gel: time to stop.':running?'Dye front '+Math.round(Math.max(0,f)*100)+'% of the way down. Bubbles mean current is flowing.':'One mini SDS-PAGE gel, ready to run.';
+    }
+    /* ---------- checklist ---------- */
+    var STEPS=[
+      ['rot','Look over the power supply and find the power switch','Drag the 3D model (or use the arrows) and turn it to see the right side. The switch is a black square near the back.'],
+      ['leads','Plug the gel tank leads into one jack pair: red into red, black into black','Pick a jack pair under Gel tank leads and press Plug in. Do this before you switch on.'],
+      ['power','Switch the power on','Press Power switch (or click the black square on the 3D model). The screen shows FW Version and Serial No., then SELECT MODE.'],
+      ['manual','Choose MANUAL on the SELECT MODE screen','Press the soft key under MANUAL (left). METHODS (right) shows the saved-method list.'],
+      ['volts','Set constant voltage to 200 V','Press the soft key under CONSTV, then type 2 0 0 on the keypad. CE clears a mistake.'],
+      ['time','Set a timed run of 35 minutes','Press EDIT until the screen says EDIT TIME, press the soft key under HRS, then type 0 0 3 5.'],
+      ['run','Start the run with the run key','Press the run key (the running figure) at the top left of the keypad.'],
+      ['watch','Check that current flows and the dye front moves down','Watch the mA on the screen and the gel view. Bubbles and a dye front moving down mean it is working.'],
+      ['done','Let the run finish (RUN COMPLETED AT)','Wait for the timer to reach 00:35. You can pause and continue if you need to.'],
+      ['ask','Answer the scientist: how many volt-hours did the run use?','Read the number after Vh: on the RUN COMPLETED screen.'],
+      ['exit','Press EXIT to go back home','Press the soft key under EXIT.'],
+      ['off','Switch the power off, then unplug the leads','Power off first, then press Unplug. Never unplug a live lead.']];
+    var ol;
+    labSteps=function(){
+      ol=document.getElementById('iSteps');ol.textContent='';ol.style.listStyle='none';ol.style.paddingLeft='0';
+      STEPS.forEach(function(s){
+        var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input');
+        cb.type='checkbox';cb.dataset.k=s[0];lb.appendChild(cb);lb.appendChild(document.createTextNode(' '+s[1]));li.appendChild(lb);ol.appendChild(li);
+        cb.onchange=function(){cb.checked=!!S.seen[s[0]];say('These boxes check themselves when you do the step in the lab.');};
+      });upd();};
+    function upd(){
+      var next=null;
+      STEPS.forEach(function(s){
+        var cb=document.querySelector('#iSteps input[data-k="'+s[0]+'"]');
+        if(cb){cb.checked=!!S.seen[s[0]];cb.parentNode.parentNode.classList.toggle('done',!!S.seen[s[0]]);}
+        if(!S.seen[s[0]]&&!next)next=s[2];});
+      document.getElementById('labHint').textContent=next?'Next: '+next:'Done. Try a constant-current run, or reverse the leads on purpose to see what happens.';}
+    render();drawGel();say('The power is off. Find the switch on the back of the right side.');labSteps();
+  }
   /* Brands and sources shown on the disclaimer page. Add an entry whenever a new machine or another brand's work is used. */
-  var BRANDS=[{b:'Shimadzu Corporation',added:'2026-12-05',items:['UV-1900i PLUS, UV-2600i PLUS and UV-1280 UV-Vis spectrophotometers (and UVProbe-style software, practice version)','BioSpec-nano micro-volume spectrophotometer','Nexera X4 UHPLC (LC-40B X4 pump, SIL-40C X4 autosampler, SPD-M40 X4 PDA detector, CTO-40C oven, SCL-40 controller, SSU-40 solvent unit), Shim-pack Scepter columns, LabSolutions (practice version)'],src:'Built from Shimadzu public brochures, manuals, product pages and videos. The 3D models and screens are our own simplified drawings. The small spinning homepage pictures are heavily pixelated crops of Shimadzu product photos (brochures), shown at low resolution for practice only; the original photos remain Shimadzu\u2019s.'}];
+  var BRANDS=[{b:'Shimadzu Corporation',added:'2026-12-05',items:['UV-1900i PLUS, UV-2600i PLUS and UV-1280 UV-Vis spectrophotometers (and UVProbe-style software, practice version)','BioSpec-nano micro-volume spectrophotometer','Nexera X4 UHPLC (LC-40B X4 pump, SIL-40C X4 autosampler, SPD-M40 X4 PDA detector, CTO-40C oven, SCL-40 controller, SSU-40 solvent unit), Shim-pack Scepter columns, LabSolutions (practice version)'],src:'Built from Shimadzu public brochures, manuals, product pages and videos. The 3D models and screens are our own simplified drawings. The small spinning homepage pictures are heavily pixelated crops of Shimadzu product photos (brochures), shown at low resolution for practice only; the original photos remain Shimadzu\u2019s.'},{b:'Bio-Rad Laboratories, Inc.',added:'2026-12-06',items:['PowerPac Universal power supply (front panel screens, practice version)','Placeholder gel tank standing in for a Mini-PROTEAN-style cell until that lab is built'],src:'Built from the PowerPac power supply brochure (Bulletin 6371), the PowerPac HV and Universal instruction manuals, and photos and video frames of a real unit. The 3D model, screens and spinning homepage picture are our own simplified drawings. Bio-Rad, PowerPac and Mini-PROTEAN are trademarks of Bio-Rad Laboratories, Inc.'}];
   (function(){var el=document.getElementById('brandList');if(el)el.innerHTML=BRANDS.map(function(x){return '<div class="br"><b>'+x.b+'</b><ul>'+x.items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul><small>'+x.src+' Added '+x.added+'.</small></div>';}).join('');
     var c=document.getElementById('copyLine');if(c)c.textContent='\u00a9 '+Math.max(2026,new Date().getFullYear())+' VI3EW. All rights reserved.';})();
   var home=document.getElementById('home'),inst=document.getElementById('inst');
@@ -2835,6 +3255,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
   function put(id,v){document.getElementById(id).textContent=v;}
   function fill(id,rows,fn){var el=document.getElementById(id);el.textContent='';rows.forEach(function(r){var li=document.createElement('li');fn(li,r);el.appendChild(li);});}
   function route(){
+    if(!PPU_LIVE&&/^#\/powerpac-universal/.test(location.hash)){history.replaceState(null,'','#/');soonToast('The Bio-Rad PowerPac Universal is being built. Coming soon!');}
     var m=location.hash.match(/^#\/([\w-]+)/),d=m&&DATA[m[1]];
     var lg=document.getElementById('legal'),isL=/^#\/disclaimer\/?$/.test(location.hash);
     if(isL){d=null;}
@@ -2842,15 +3263,16 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     if(d){
       document.title=d.name+' | VI3EW';
       put('iName',d.name);put('iAbout','About the '+d.name);put('iShort',d.short);put('iUse',d.use);
-      if(m[1]!=='uv-1900i-plus'&&m[1]!=='uv-2600i-plus'&&m[1]!=='uv-1280'&&m[1]!=='biospec-nano'&&m[1]!=='nexera-x4')put('iStage','The interactive '+d.name+' lab will load here.');
+      if(m[1]!=='uv-1900i-plus'&&m[1]!=='uv-2600i-plus'&&m[1]!=='uv-1280'&&m[1]!=='biospec-nano'&&m[1]!=='nexera-x4'&&m[1]!=='powerpac-universal')put('iStage','The interactive '+d.name+' lab will load here.');
       fill('iHow',d.how,function(li,r){var b=document.createElement('b');b.textContent=r[0]+': ';li.appendChild(b);li.appendChild(document.createTextNode(r[1]));});
       fill('iSteps',d.steps,function(li,r){li.textContent=r;});
-      if(m[1]==='uv-1900i-plus')initLab(document.getElementById('iStage'),'1900');else if(m[1]==='uv-2600i-plus')initLab(document.getElementById('iStage'),'2600');else if(m[1]==='uv-1280')initLab(document.getElementById('iStage'),'1280');else if(m[1]==='nexera-x4')initHplc(document.getElementById('iStage'));else if(m[1]==='biospec-nano')initNano(document.getElementById('iStage'));enhance3d(m[1]);
+      if(m[1]==='uv-1900i-plus')initLab(document.getElementById('iStage'),'1900');else if(m[1]==='uv-2600i-plus')initLab(document.getElementById('iStage'),'2600');else if(m[1]==='uv-1280')initLab(document.getElementById('iStage'),'1280');else if(m[1]==='nexera-x4')initHplc(document.getElementById('iStage'));else if(m[1]==='biospec-nano')initNano(document.getElementById('iStage'));else if(m[1]==='powerpac-universal')initPPU(document.getElementById('iStage'));enhance3d(m[1]);
     }else{document.title=isL?'Disclaimer and credits | VI3EW':'VI3EW | Virtual Instrumentation 3D Experience Webpage';}
     window.scrollTo(0,0);
   }
   addEventListener('hashchange',route);route();
 })();
 </script>
+<div id="soonToast" role="status" aria-live="polite"></div>
 </body>
 </html>
