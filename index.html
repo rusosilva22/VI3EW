@@ -343,6 +343,33 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
 #restartYes{background:var(--navy,#1f3a6b);color:#fff}
 .card.labdone::before{content:'\2713';position:absolute;top:8px;right:8px;z-index:3;width:30px;height:30px;border-radius:50%;background:#1f9d55;color:#fff;font:900 18px/30px Arial,sans-serif;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 0 0 2px #fff}
 .card{position:relative}
+/* ===== rework 0.4: hand, pipette, scientist choice dialog ===== */
+.vhov{position:absolute;inset:0;z-index:9;cursor:progress}
+.vhand{position:absolute;left:0;top:0;width:130px;height:110px;filter:drop-shadow(2px 4px 4px rgba(0,0,0,.3));transform-origin:18px 18px}
+.vhand.press{transform:scale(.9) translate(-2px,-2px)}
+.vhand.mir svg{transform:scaleX(-1)}.vhand.grip.press{transform:scale(.94)}.vhand.point .hthumb{display:none}.vhand:not(.point) .hthumb2{display:none}
+.vhand .vusb{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff)}.vhand.drop .vusb{display:none}
+.vhbusy .labbox .ctl button,.vhbusy .labbox .row button{pointer-events:none}
+.vpip{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
+.vpf{position:absolute;left:-20px;top:-360px;width:40px;height:360px;transform-origin:20px 360px;backface-visibility:visible}
+.sqz{position:fixed;inset:0;z-index:2000;background:rgba(15,25,45,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.sqin{background:#fff;color:#000;max-width:780px;width:100%;max-height:92vh;overflow:auto;border:3px solid var(--navy);padding:14px 16px;box-sizing:border-box}
+.sqh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.sqh p{margin:.35em 0 .6em;font-weight:700}
+.sqx{flex:none;width:auto!important;height:auto!important;padding:4px 12px!important;font-size:1.1rem!important}
+.sqb{display:grid;gap:10px}
+.sqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.sqopt{font:inherit;text-align:left;background:#fff;border:3px solid #c9d2e0;padding:6px 8px;cursor:pointer;color:#000}
+.sqopt:hover,.sqopt:focus-visible{border-color:var(--navy);outline:none}
+.sqopt b{display:block;font-size:.85rem;margin-bottom:2px}
+.sqopt.sel{border-color:#d9342b}.sqopt.sel.ok{border-color:#1f9a4a;background:#effaf2}
+.sqmine{border:3px solid var(--navy);padding:6px 8px;background:#f4f7fc}.sqmine svg{display:block;max-height:170px;margin:0 auto}.sqopt svg{display:block}
+.sqfb{min-height:2.4em;margin-top:10px;font-weight:700}.sqfb.ok{color:#156c34}
+.sqwheel{width:min(320px,80vw);height:auto;display:block;margin:0 auto}.sqwheel [data-pick]{cursor:pointer}.sqwheel [data-pick]:focus{outline:none}.sqwheel [data-pick]:hover path,.sqwheel [data-pick]:focus path,.sqwheel [data-pick]:hover circle,.sqwheel [data-pick]:focus circle{stroke:#000;stroke-width:3}
+.sqwheel .sel path,.sqwheel .sel circle{stroke:#000;stroke-width:4}
+.sqagain{margin:0 0 12px;display:block}
+.sqnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.u26ev{padding:8px 10px;font-size:.85rem;line-height:1.5}.u26ev table{border-collapse:collapse;margin-top:4px}.u26ev td,.u26ev th{border:1px solid #c6ccd6;padding:2px 8px;text-align:left}.u26ev .pass{color:#0a7a2f;font-weight:700}.u26ev .fail{color:#c0271d;font-weight:700}
+@media (prefers-reduced-motion: reduce){.vhand{transition:none!important}}
 </style>
 <style>
 /* ===== Shimadzu UV-1280 lab (data-built="u80") ===== */
@@ -714,7 +741,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
 </section>
 </main>
 </div>
-<footer id="siteFoot"><span id="copyLine"></span> <a href="#/disclaimer">Disclaimer and credits</a><br><span class="founded">Founded November 24, 2026 &middot; Built by Erick Silva</span><br>Version 0.3 &middot; VI3EW is a work in progress. All instrument and software names belong to their owners.</footer>
+<footer id="siteFoot"><span id="copyLine"></span> <a href="#/disclaimer">Disclaimer and credits</a><br><span class="founded">Founded November 24, 2026 &middot; Built by Erick Silva</span><br>Version 0.4 &middot; VI3EW is a work in progress. All instrument and software names belong to their owners.</footer>
 <script>
 (function(){
   var sprite=new Image();sprite.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAABDCAYAAABEDoFIAAAU+ElEQVR42tWde3BUVZ7Hv7f7Tnc6JN15kJgQEgJ4CRIpWSJBlNeSKMg4lKss4LLW+Fp3YNlyq1zLHXHLsWbVshy3rFnU3dqdmtqawvVBOdQU46qgq6Ig0SBMSCBciUk3IU3S6aS7Q5JuutP7R/c5Off0ubdvP4IzvyqK9O3bj9zP/T3P73cirVvbAtlmBysFDgcAYHJiQvO4yOXSnDfbWax57CopBQDUlBVpjs+pmwc9qa25DieOt+Hd9z9GgcOBIpcLa5ctSXn9JXcffZ9L7j7yVBxphPtsCTlKbc11msee/ssp59z9l1sBAO3HjsJZVZ+4VuXlAADf8DAmrwRRMMtJj/uGhxH09gIAbMVlKJjlRNDbixPH21KuAZF+/xgCoyOQASAaCWsgTk5MoMDhQIHDgcmJCfrYSFwlpQiMjsBVUop+/xhqyoro/0bi6b+MOXXzUOBwoL52LpYsqNWA6fePod/fmfy5U3iDmABnBnjOcFmJxqaExyevBHVfYysuE94YBF6/fwwAcMHtBgA8seuBBEARRJGMBQIaLfQFQ1QLA6MjKeebuND0gj77T4/pAmaFvwtFUlNWpDnPpMSNLAUAidc+IwmNTU5bqqT2icSuc83J92fhEXA7ttxJtVzWe+NstdAMLDOgjDSLvZB6ryO/tBltFd0cou+v93wSvMSaWN/wsEaj7DY7wpFwwiUlzadIKwtmOTWPvzrVKQRHRAMwnSkVaSErxITy0NJpQ5o7n15ccp4RbPJZxEeYNblmhfdF5DvV1lxHb9CD7xygICMhP4LeXgJTIsAKZjmpZhKg5FiPt5dq3FgggEfu35ECjpqFdWtbUg6KghqjgIaY0SS8eDYXJpeLzMJKF1AZmV7+RqwpK9JoPKtRBE4m1oPVUPJeROMiIT/1wSeOt+GzU11CjTMFkIcoikoFAOO53t1GJljkY02a7qwkMDoCXzCUcny2s5jC1bMeer6SgCZm0ef1IhgKITAyDFdpORYoCsYCAWxetwq7H3/cVFAltbRuRjRpm9NpIWtWGS3MGRyfjvBCLuRYIKDR/nSvy+WmMPN9RGB5re/q8aCt/STU8yoCo0NwlVSgsqIMf9Z8C9YuW4I1d2zC3Lr5KHUVZhUVSy2tm6n/y9CU5gSuyOUy9KcsMP51+bw58im+YAg9qoqv244xN1AFblt9GzavW4X7HtklAoVcUhuZhcVDZIOaaCSMSSY4ISAzFfYm0IPE+1s9qGZgirTFDGCS16bT6sDoCHo9F6F2n4WqdgMANrRsxJ5HH8S6OzZnCkwUuUumNJCFJtLCJMy4SFPNSro8k7y3bLOjwOHA4OAgAKDQbqPHcpVMNVgQpFH/SLSNaJlRtJiDSKY0UE8TmZ9zgqdnpgFgPByhoKrq5sHr7kNRVRUeuX8HvjrVicDoCM6dVzE4OIjAyPC0JpSWZww3G7PsC4YSr/NcxOTEBDzuXgwO+XHT0ka8+9abaaGFo4BdnhmzLetpCjGfyYseF13wvER7I8OorqpGkauEHvvs6CeJC+f14p5NG7BiWSP+9id/w4bcOHG8jeZKPq9XA7e2rl4DVARIBFJ0jJj0aCSMAe8ABof82Hnfdvz8+edNm0e7nBNEQzMq/fBH98LIn0Uj4RmBx19scpFOd3QiMDqk+zpFacDtrbdjyYJazKmbh4WLb9CA9fRfxiV3H7p6PJpSXzrfyMIj14NYjAHvAFS1G9t2/hj7f/MrWLP8nXOAqAtQJnenAGI8X5A0AUBpOT2uNNyQvHijGA9HaPSmKA0AgMEhfwpMVe2mwYI2sKhAU9NyzK6qwmxnMc6dV/HxRx8Y3gjVVdUpvpk18+Q7KUoDur/9Dkqi0J612OVEkVu2WvKmhTK58/gUgWhEvsBRAOdVKIsUVFZWYnJiAsFQQhMIvJubb6X+8MCBt7Hw+sX48NBv8fzLv0RlZSU1lTzcwOgQ2ttPanItM0FVNBJGMBRCod2mOe5x90JVu7HvpRex+/HH8+ezkvDGJ2IodFhzfz+SjzFhe1YpghE0IsTxF7lKqNax8Da0bEQ0EsZ4OIIiVwmOfvg+CmY5ceSTzxEYGaaf4Sotx+CQH6dPn8bSpY2JQu/9D+Obti8pOFdpuamUZpCDBwDt7ScBAMMjwVzTAF0pdFgzhSjUQmn7Xz/E+oC4yAeY8X/pAA4O+dHUtBwFDocQnqI0aEyjojRQLSMmFQCqq6pxuqMTv/6Pf9MsnLbetQ3KIoV+j8EhP5RFCl7/1+dw4ngbuno8OHzkMAaH/KisKENtXT29WQhAYjI3tGzEkcO/xx+pSEKAAOIiRy7yC5kCZOGR3I6Ft3bNegx4B/DGr/8dtuIyXDh3Fk8+/Qy92INDfo2pZE2kq7Sc+ine137wwftUg/bufRYHDrxNgyb2JiLfX1W78dOf/jOee+6Za0pkJDCO4qICSFaLmQBJA1D2uvswHo7ESUHVWVxMl5AISFGVxqwYwSMJ8Beff4Gd923HTStvg2y10Co/0SgW4oaWjfC4e+l7q2o31VbW71VWVmLXnr/Hwro6nGhrw8cffYCbm29FMBSifpeHZyany7eQlXvZakEMQAxIB1FjSqU//OFM/MK5szT0PndepRdIlDATs2NGA3l45BxiKknAQoKT5qblcJWU4oUXfp4CpbqqGp98eoS+N/F5rtJyqOdVVFaUQVW74SqpEKYh5LP470zMNOtPTVzEnCQGIB6boho3EhhHqasQMeYcq0ktlC+cO4vGppX4UfLOC0/E0D9wiTbVdPV4cObMGZrE0jucCxbYoIHc0RtaNqZoHoGnKA1oblqO117fR9MAPo1QFikotNsw4B3Ati13Qu3xoKZ6DrZt3473Dh3Ezc230qg2MDJMzV84CrjdHtx15ybNdyu02zAejmj8ZGB0KCVFsM4wOP4Y+7/VXIRKtVD6u92PxXs9F1FfOxet61eDXdOyFZdhbt18FM4qhNvt0UBll0gIAAJVVbuxds16Gm3qVXkKHA6o3Wc1Eeptq9fghRd+npLjEf/Hf1Z1VTWFQpZoHtj9D9iyZQva20/Sm4D4b94KzGSkaQQOAKRkShFkfCBRIhPRaQLgb99+J/5fv3kT7x06CADYfNfduGnpUvCr5WRlmrTJsf0cF86dxVenOnG6owPvHToIRWnQJOysGTaKZMmFlm126qdIqY2v0BCoxBooDTdA7T6L6qpqai2URYrQzBvB0zOfMcExq8nqCwBYpSndvJAEMQRq2Hx6IckAcNPSpdMA163CnLp5tIjsC4YQGC1GV48npSLvKinFimWNqK25Do1NKwEA9bVz8eDOezUlLeJXA0lNY00wa+IoXAYyee6mpH8ipa0X/+VZPP/yL/F12zEERodoMENA8z7PCB4JJPgoUE9zyLkxA5DR2BRi8emKSyxuEULUaz80nchfcvdpVpA/O9WFJ1Y1o7Fppabp1NN/mUJl18Le/N3/apZbDh85rOknmVM3D63rV6O25joKlRShe1Q14S/Pqym+VQiWAfHk08/AVVpOk/8B7wBub70dZ86cwemOTkN43d9+lwIPSVgxqyXVT8W1pS+rNKU5J8rAjwGIRgEgtVymB1Hj3DIDGpde/cUv4gCo1h3+6CMaTJD64srmZqxY1ki1DEAKVFIcnu0sxpIFtZrGIbZbTdRLQqCSxVG2XCYKmtiKTGVlJV1tIDcEMaPsuSRg+erz/0PTrWuohkWjYvPGQ0sxnzogsnldaGySmlAAiETipis00lNP/SzO+jn+op7u6MAXn3+hCSBYqGQ1gEAlyzzpGob4FW49sF09Hg1UHiKBIyqh8fDYPI83cVZpKu3FN4KSyWt5iDzA0Nik6cBKeuqpn+muPLAXlfRCsj6NmCRXSQWURQqam5anaJ/ZDjC209sXDMHr7sONN96I1vWrsXDxDXQN8LNTXehR1YzKeHyFhYenGz1eTXg56w/ym1jkE6Ccrt+SnUkAgCULasn8gqbt+3RHB/b/z1uorCjDY48+JIQo6jFxlZRqekzIz2OuEviCId1WelI54gsOzU3LAYB+F1Xtxua77qbwxidiaYEQcKbThKuxjCCzvjBbrTcF0AgqD3bzulXYvG4V3vv0eAo8s+17LMgil0t3MbbQbgMEacoCJZE2nDlzBoHRIVo3PfS7A/Q8m01CLJ4ZOFYTea3MFHYmAc2MABR1MAdGR+jPbOJuBpxeAy0xqZ+d6gJOdUHbw1KComQJTnO+14uxQEATte68b3vCjPZ4MLu8HMVFBXRVPBqbQiQSz0jT9GDnam4J0FjcIhx4EaUsMQKQBcHnemb9F7taIZiRQLZtf3p9Kuw6Ji/O4mnNfe31fdj36isAgIvu7zRzeaWuQsiORLKdrSblVKHhzCd5HI6EUego1C0csLVUWQQi247lfAAz6hhjgenBA7T9pGzFhsCbvBLExStBXEwemz+vBlabpBkJA/RHv/LpD4UuYtY0vIPvHMCdf7GVtmMQTSUr+5Z8wmKjSf59fcFQxvBYWEbAdHp6NPVTDeBZTk3qc7brLL7r64fdZtdAC0fCdCTMdISZ54j1q1OdGL8yrumrYXtqZFyjlvNswaWTbDvE+anYyStB9A+A+slIJE7hhSNh09rImuJMYMoyqeBM+2fZasEDDz9EP1vUDCXnExIfNWYLLld4Zrqv+VFnopG+4WH4hoGa6jkUZNY+LgNzysIj/jAWBV3miun4QznfGsY3COUbmhnNS2tuDebUaYo0cIkOYtZUz5kxiERj7XIiRyWaS1KMaEy79MQX2uV8aAu/3jcWCGQ0FZQvcPz4GyukMG8GHjvAWTDLqcn/8g3R+gMrEBHDMypyy1YLwEah+RSzfilf4Nh+HaMBmkzgiSZyc0oZDCCyUSefExKYstWS0hS84/6HYcEMBStGGm0mqiTQyL9MB2byIaS5Kp8QM80RY3EL9cME3msvvwyLRYbX3ZfQwHyZz2sdWZqFF8sxQp0JiGaDG7sMQLbSnPCe7Tvoc598eoSaUCkfsxAkieb7YDIxl+ngpYMWjYRRVFVlGOFl5A6uBKn5y2e1xsikxq5qWyrajx3FitV/rjln30svQrxsnAdha5GZmksjMOngjYcj9LPZCsz4lfGsqiozXkq7Gkupr9plUHgdHZ0oLaum8BSlgf5eyXkNSTazI9P3aS7NmEm+UYr/XN/wMOrqaq+Z/8rmvQsdVmoq1R4Pmm9u1iyiA9ML07t37aGvtfR6LpJfWAIg9aiqVF87l1b2v4/NAswAY/9ls4iajYRnIGAqdFipxqk9HjQ0NKLh+vkaeGRpjDRrPcZMS1mKXC6qbd+0fYnbW1qw79VXpMWLFLx36CC87j74vF60tZ/Uze9YM0neK1ft0zOZ2QyYBr29KYlwLuDYEls+wI0Exik4tssB0PbC7nvpRex/Y7+2JX8sEMDkxATa209qJn72vfoKHZK8uflWzfweO5de5HKhvnZuRsWAbM1mLtPB+e62NlMnJc+xoNlWiZHAOG5pXqGZymI1jsjuXXvw4M57aVA1t24+TSlk0hnd9nUb014eBSDjyOHfY/26Vpzu6NS07wW4ZiLStAsAVXXzUGi36S4D5Ss1yEQ8/ZfRlGdwZk0reY4Fp/Yk2v5Fk8YsuG07f4wdW+7UbM/FbAokAYDMD40k4E0PXHzy6ftovmUDbVMnfShkaohM3bIfrigNGA9H6KQTD5PfK2YmKkGVFWX0+2Sx9WTexOkqpNpvBI6VzXfdjUfu36HZsstZVU8XoQFIpCojE3iJA1Mpc2sAsP+N/dj5Vzs1/aLAdK8m///gkF/T00meE42vmTWr+dwZQy/f47eBzEVYjevo6MTada2GmzcA0xsEkSZodgdfETxmNSJKIthk5UIGEKEhOAD86j9fx9EP39cMtpCwlp9JZ0GCMbe8g+ahAgC4jfXYKdpsIZKxgGshLDhRAq4oDdi6dRvd0Zhsk3LPpg1YuaqZgiP9trPLy2G32UnAI5HghWogMZlahx+lzpdU8QFgzR2bsDLkR+v61ZoW+W/avtTdOcLoMe+8WagkUCpylUBOwiw0qY28H82lVJioh87PCBxf8mLBrVjWSE36imWNWLGsUXMeD45ZnZDYemg0NpWAqB20sGja7mGw625i7iHxJdYuW0I1kzQVkd2MeLPBQuSBmoXq5LYFEQFle0Z9Xm9uRfrhYeGaIKMZtMi854kndcHpbXBLRvkKZjklYcnNJgmnmqKxKchaaOIvzyzDSOQuiYT8caLu7BALHzSwrfHsPKFZqHxILYLKdqGJolh+pDpX4cHt3fuscKbxub3/qIHFgBJu3sMud/mSa5hGJUDZaoF0NSouEZElDLIybbC8EhftX60X+RGz63X30R2QIGzyrYB+81SqVrOzESSlIVt2uUoqMOIfoIHZRfd3GhPJ7p7LX9BIyA9nVT1qqufAZpNS1uPe3v/fwu/47ltvGmpYurVJ1ozyn8tKWoAXvj1H35D8bQOY3NjcLFB2y0aR2c0UKnseOb571x64Skqx9+mnUeiwov3Y0ZTlIr3NyBdev1hTNdm4cZNmT1BeSP7G+DQp0wXlnAECiSEL/m5F5ltEmYLJj6MlarSjWWupkcZGrkYy3u6qo6MTW7duS5vDEe1jtS7TTgACkPjdrADK1imoPQMIenvhrKqn5iRHSQtUbyjGFwzB5/XqBkdmoZLXkQ0S+NSnuqqatmUEQyGh39bbCYOs061c1ZwTvJwBJhJ6GWqPhya4Jsxn1jAzAco2DKcLjvSApkuokfFm7RXYvesnuOeHG9jKSdbwaEpx/eJcAAIdHd2Z+L8Z0U49oKKOctbspkth8gGTgGNThORGEFI2TVS8zK2bT+cGMwRowfhEDGe/OUYdfb4bfPIJVG88gOy0y+5nnU+N48Hlajb5AsKCxqbsAY4ExtHT2Z5P/3fNzK0e0Lb2k5p6bqbaJ0rKc4k00wF0VtVDWVBruMeoLkC1x0MDmGtgPmfc3C4RbNbKpzB6WqooDXjs0YdSKijM/gBSvsDlDWAHs1XH96x9eQEq+NuDMPu3klKCixkEx8vSpY2GAGVxAGPBn5hI3J+9ibOPPf2XsXDxDSl/FiddbpquDDbT8CIhf9p902TRoWhsiqrwH6H5NAWUDb6Sf1lMIpUWYlEIVOYcCJp7JXZO4lqAA7ein5jWjQpx/T+woPy/7F4GRwAAAABJRU5ErkJggg==';
@@ -998,6 +1025,256 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     figAct('wave',null,2200);
   }
   function figAskClose(){FIG.ask=false;if(FIG.bubble){FIG.bubble.classList.remove('asking');FIG.bubble.textContent='';FIG.bubble.style.opacity='0';}}
+  /* ===== Shared helpers (rework 0.4): gloved hand + camera focus, pipette in the cuvette close-up,
+     scientist multiple-choice questions, cuvette flaw odds ===== */
+  var VH={busy:false,still:window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches};
+  function vWait(ms){return new Promise(function(r){setTimeout(r,VH.still?0:ms);});}
+  /* bubbles and fingerprints: at least one of the two on about 95 % of cuvettes */
+  function vFlaw(){if(Math.random()<.05)return {smudge:false,bub:false};var s=Math.random()<.68,b=Math.random()<.55;if(!s&&!b){if(Math.random()<.5)s=true;else b=true;}return {smudge:s,bub:b};}
+  function vEls(sel,root){if(typeof sel==='function')return sel()||[];return [].slice.call((root||document).querySelectorAll(sel));}
+  function vRect(els){var L=1e9,T=1e9,R=-1e9,B=-1e9,n=0,all=[];els.forEach(function(e){var r=e.getBoundingClientRect();if(r.width<.5&&r.height<.5)[].push.apply(all,e.querySelectorAll('div,i,span,svg'));else all.push(e);});all.forEach(function(e){var r=e.getBoundingClientRect();if(r.width<.5&&r.height<.5)return;n++;L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom);});return n?{x:(L+R)/2,y:(T+B)/2,w:R-L,h:B-T}:null;}
+  /* turn and zoom the camera (the #scene transform) so the target faces the viewer and sits in the middle of the view */
+  function vAim(v3,scene,sel,o){
+    o=o||{};var els=vEls(sel,scene);if(!els.length)return null;
+    var orig=scene.style.transform,tr0=scene.style.transition;scene.style.transition='none';
+    var m=/rotateX\((-?[\d.]+)deg\)\s*rotateY\((-?[\d.]+)deg\)/.exec(orig),t0=m?+m[1]:-24,r0=m?+m[2]:-32;
+    var vr=v3.getBoundingClientRect(),C={x:vr.left+vr.width/2,y:vr.top+vr.height*(o.cy||.5)};
+    function rot(r,t){return 'rotateX('+t+'deg) rotateY('+r+'deg)';}
+    var tilts=o.tilt!=null?[o.tilt]:[Math.max(-60,Math.min(-8,t0)),-18,-36],best=null;
+    if(o.rot!=null)best={r:o.rot,t:tilts[0]};
+    else for(var i=0;i<24;i++){var dr=(i<=12?i:i-24)*15,r=r0+dr;tilts.forEach(function(t){scene.style.transform=rot(r,t);var q=vRect(els);if(!q)return;
+        var hit=document.elementFromPoint(q.x,q.y),ok=!!hit&&els.some(function(e){return e===hit||e.contains(hit);});
+        var sc=q.w*q.h*(ok?1:.12)*(1-Math.abs(dr)/500)*(1-Math.abs(t-t0)/400);if(!best||sc>best.sc)best={r:r,t:t,sc:sc};});}
+    if(!best){scene.style.transform=orig;scene.style.transition=tr0;return null;}
+    var R=rot(best.r,best.t),s=o.s||1.8;
+    scene.style.transform=R;var P1=vRect(els);scene.style.transform='scale3d(2,2,2) '+R;var P2=vRect(els);
+    if(!P1||!P2){scene.style.transform=orig;scene.style.transition=tr0;return null;}
+    var Ox=2*P1.x-P2.x,Oy=2*P1.y-P2.y,tx=C.x-Ox-s*(P1.x-Ox),ty=C.y-Oy-s*(P1.y-Oy);
+    function F(){return 'translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale3d('+s+','+s+','+s+') '+R;}
+    for(var k=0;k<2;k++){scene.style.transform=F();var P3=vRect(els);if(P3){tx+=C.x-P3.x;ty+=C.y-P3.y;}}
+    var fin=F();scene.style.transform=orig;void scene.offsetWidth;
+    scene.style.transition='transform '+(VH.still?0:(o.ms||600))+'ms ease';scene.style.transform=fin;fin=scene.style.transform;
+    return {F:fin,orig:orig,tr0:tr0};}
+  function vBack(scene,aim){if(!aim)return;var cur=scene.style.transform,to=cur!==aim.F?cur:aim.orig;
+    scene.style.transition='transform '+(VH.still?0:550)+'ms ease';scene.style.transform=to;setTimeout(function(){if(scene.style.transform===to)scene.style.transition=aim.tr0||'';},600);}
+  /* look at something and stay there until the person drags the model again */
+  function vFocus(st,sel,o){var v3=st.querySelector('#v3d'),scene=st.querySelector('#scene');if(!v3||!scene||VH.busy)return null;
+    var a=vAim(v3,scene,sel,o||{});if(a)setTimeout(function(){if(scene.style.transform===a.F)scene.style.transition=a.tr0||'';},(o&&o.ms||600)+50);return a;}
+  function vHandSvg(item,pose){if(pose==='grip')return '<div class="vhand grip"><svg viewBox="0 0 130 110" width="130" height="110" aria-hidden="true"><g stroke-linecap="round" fill="none">'+
+    '<path d="M100 70 L128 86" stroke="#4a3fb0" stroke-width="28"/>'+
+    '<path d="M46 56 Q30 60 30 72" stroke="#3f35a0" stroke-width="10"/><path d="M50 62 Q36 68 38 80" stroke="#3f35a0" stroke-width="10"/><path d="M58 66 Q48 74 50 84" stroke="#3f35a0" stroke-width="9"/>'+
+    '<ellipse cx="74" cy="56" rx="28" ry="20" fill="#6f63da" stroke="#4a3fb0" stroke-width="1.5"/>'+
+    '<path d="M60 44 L30 40" stroke="#7a6fe6" stroke-width="12"/><path d="M58 42 L33 39" stroke="rgba(255,255,255,.25)" stroke-width="3"/></g></svg></div>';
+    if(pose==='hook'||pose==='palm')return '<div class="vhand"><svg viewBox="0 0 130 110" width="130" height="110" aria-hidden="true"><g stroke-linecap="round" fill="none">'+
+    '<path d="M74 96 L96 110" stroke="#4a3fb0" stroke-width="30"/><ellipse cx="62" cy="72" rx="30" ry="22" fill="#6f63da" stroke="#4a3fb0" stroke-width="1.5"/>'+
+    (pose==='hook'?'<path d="M42 62 L42 26 Q42 16 50 18" stroke="#7064dc" stroke-width="11"/><path d="M55 58 L55 20 Q55 10 63 13" stroke="#7a6fe6" stroke-width="12"/><path d="M68 58 L68 22 Q68 12 76 15" stroke="#7064dc" stroke-width="12"/><path d="M81 62 L81 30 Q81 21 88 23" stroke="#6a5ed6" stroke-width="10"/><path d="M88 82 L104 66" stroke="#6a5ed6" stroke-width="11"/>'
+    :'<path d="M42 62 L40 24" stroke="#7064dc" stroke-width="11"/><path d="M55 58 L55 14" stroke="#7a6fe6" stroke-width="12"/><path d="M68 58 L70 16" stroke="#7064dc" stroke-width="12"/><path d="M81 62 L85 28" stroke="#6a5ed6" stroke-width="10"/><path d="M36 82 L18 64" stroke="#6a5ed6" stroke-width="11"/>')+'</g></svg></div>';
+    return '<div class="vhand"><svg viewBox="0 0 130 110" width="130" height="110" aria-hidden="true"><g stroke-linecap="round" fill="none">'+
+    '<path d="M98 90 L120 104" stroke="#4a3fb0" stroke-width="30"/><ellipse cx="78" cy="70" rx="27" ry="23" fill="#6f63da" stroke="#4a3fb0" stroke-width="1.5"/>'+
+    '<path d="M70 58 L48 36" stroke="#6a5ed6" stroke-width="12"/><path d="M80 56 L62 34" stroke="#6a5ed6" stroke-width="11"/>'+
+    '<path d="M62 56 L18 18" stroke="#7a6fe6" stroke-width="12.5"/><path d="M60 54 L22 21" stroke="rgba(255,255,255,.25)" stroke-width="3"/>'+
+    '<g class="hthumb"><path d="M60 78 L24 36" stroke="#7064dc" stroke-width="12"/></g><g class="hthumb2"><path d="M62 80 L46 58" stroke="#7064dc" stroke-width="12"/></g></g>'+
+    (item==='usb'?'<g class="vusb"><rect x="2" y="14" width="30" height="13" rx="2" fill="#fff" stroke="#c8d0dc" transform="rotate(42 17 20)"/><rect x="-7" y="16" width="11" height="9" fill="#e4e8ee" stroke="#9aa3b0" transform="rotate(42 17 20)"/></g>':'')+
+    (item==='wipe'?'<g class="vwipe"><path d="M-2 8 q14 -8 30 2 q-4 16 -8 26 q-14 2 -26 -6z" fill="#fff" stroke="#d5dbe3"/></g>':'')+'</svg></div>';}
+  /* o: {st, sel, act, pose:'point'|'pinch', item:'usb'|'wipe', reveal:'#id' (hidden part to aim at), s, tilt, rot,
+        after:{sel, s, tilt, stay} (carry to a new place and look there), wipe:true (scrub over the target) } */
+  function vHand(o){
+    if(VH.busy)return false;var st=o.st,v3=st&&st.querySelector('#v3d'),scene=st&&st.querySelector('#scene');
+    function run(){try{if(o.act)o.act();}catch(e){console.error(e);}}
+    if(!v3||!scene||VH.still||!v3.offsetWidth){run();return true;}
+    var rv=o.reveal?st.querySelector(o.reveal):null,rvD=rv?rv.style.display:'',acted=false;
+    function show(){if(rv&&!acted)rv.style.display='';}function hide(){if(rv&&!acted)rv.style.display=rvD;}
+    show();var aim=vAim(v3,scene,o.sel,o);hide();
+    if(!aim){run();return true;}
+    VH.busy=true;document.body.classList.add('vhbusy');
+    var ov=document.createElement('div');ov.className='vhov';ov.innerHTML=vHandSvg(o.item,o.pose);v3.appendChild(ov);
+    var hand=ov.firstChild,pose=o.pose||'point';hand.classList.add(pose);
+    var W=v3.clientWidth,H=v3.clientHeight,home={x:W+70,y:H+90};
+    function pt(sel){if(o.mark&&!sel){var mk=o.mark();if(mk){var r=mk.getBoundingClientRect(),bb=v3.getBoundingClientRect();return {x:r.left+1-bb.left-v3.clientLeft,y:r.top+1-bb.top-v3.clientTop};}}show();var q=vRect(vEls(sel||o.sel,scene));hide();var b=v3.getBoundingClientRect();return q?{x:q.x-b.left-v3.clientLeft,y:q.y-b.top-v3.clientTop+(o.anchor==='bottom'?q.h/2-3:0)}:null;}
+    var AN={point:[18,18],pinch:[18,24],hook:[63,14],palm:[62,50]};
+    function place(p,ms){hand.style.transition=ms?'left '+ms+'ms ease,top '+ms+'ms ease,transform .18s ease':'none';var an=AN[pose]||AN.pinch;hand.style.left=(p.x-an[0])+'px';hand.style.top=(p.y-an[1])+'px';return vWait((ms||0)+30);}
+    place(home,0);void hand.offsetWidth;
+    var p0;
+    vWait(o.ms||620).then(function(){p0=pt()||{x:W/2,y:H/2};return place(p0,520);})
+      .then(function(){hand.classList.add('press');return vWait(190);})
+      .then(function(){
+        if(o.wipe){var k=0;return (function scrub(){if(k++>=5)return vWait(10);return place({x:p0.x+(k%2?-26:26),y:p0.y+(k%2?-6:6)},170).then(scrub);})().then(function(){acted=true;run();});}
+        acted=true;run();hand.classList.add('drop');if(o.track){var t0=performance.now();return new Promise(function(res){(function f(){var p=pt();if(p)place(p,0);if(performance.now()-t0<o.track)setTimeout(f,40);else res();})();});}return vWait(240);})
+      .then(function(){hand.classList.remove('press');
+        if(o.after){var p=pt(o.after.sel);return (p?place(p,520):vWait(10)).then(function(){var a2=vAim(v3,scene,o.after.sel,o.after);if(a2&&o.after.stay)aim=null;else if(a2)aim={F:a2.F,orig:aim.orig,tr0:aim.tr0};return vWait(650);});}
+        return vWait(120);})
+      .then(function(){return place(home,380);})
+      .then(function(){ov.remove();if(aim&&o.home)aim.orig=o.home();if(aim&&!o.stay)vBack(scene,aim);else if(aim)setTimeout(function(){scene.style.transition=aim.tr0||'';},50);
+        return vWait(560);})
+      .then(function(){VH.busy=false;document.body.classList.remove('vhbusy');if(o.done)o.done();})
+      .catch(function(e){console.error(e);ov.remove();VH.busy=false;document.body.classList.remove('vhbusy');});
+    return true;}
+  /* an invisible point in a 3D frame, used to aim the hands exactly (y is measured down, like the models) */
+  function vMark(el,x,y,z,id){if(!el)return null;var m=id&&el.querySelector('[data-vm="'+id+'"]');if(!m){m=document.createElement('i');if(id)m.setAttribute('data-vm',id);el.appendChild(m);}
+    m.style.cssText='position:absolute;left:-1px;top:-1px;width:2px;height:2px;visibility:hidden;pointer-events:none;transform:translate3d('+x+'px,'+y+'px,'+z+'px)';return m;}
+  /* two hands grip the tray by its sides, lift it and carry it to its new place.
+     o: {st, sel (tray now), dest (selector of the tray after act), act, from, to ([x,y,z] in the destination frame), lift, after:{sel,...,stay}, home} */
+  function vCarry(o){
+    if(VH.busy)return false;var st=o.st,v3=st&&st.querySelector('#v3d'),scene=st&&st.querySelector('#scene');
+    function run(){try{o.act();}catch(e){console.error(e);}}
+    if(!v3||!scene||VH.still||!v3.offsetWidth){run();return true;}
+    var pr=null;if(o.probe){var pc=scene.querySelector(o.probe[0]);if(pc){pr=document.createElement('div');pr.style.cssText='position:absolute;left:-60px;top:-60px;width:120px;height:120px;visibility:hidden;transform:'+o.probe[1];pc.appendChild(pr);}}
+    var aim=vAim(v3,scene,pr?function(){return vEls(o.sel,scene).concat([pr]);}:o.sel,{s:o.s||(pr?1:1.15),tilt:o.tilt!=null?o.tilt:-30});if(pr)pr.remove();if(!aim){run();return true;}
+    VH.busy=true;document.body.classList.add('vhbusy');
+    var ov=document.createElement('div');ov.className='vhov';ov.innerHTML=vHandSvg(null,'grip')+vHandSvg(null,'grip');v3.appendChild(ov);
+    var hR=ov.children[0],hL=ov.children[1];hL.classList.add('mir');
+    var W=v3.clientWidth,H=v3.clientHeight;
+    function at(m){var r=m.getBoundingClientRect(),b=v3.getBoundingClientRect();return {x:r.left+1-b.left-v3.clientLeft,y:r.top+1-b.top-v3.clientTop};}
+    function edges(sel){var g=vEls(sel,scene)[0];if(!g)return null;var L=vMark(g,o.edge[0],o.edge[1],o.edge[2],'L'),Rr=vMark(g,-o.edge[0],o.edge[1],o.edge[2],'R');var a=at(L),c=at(Rr);if(a.x>c.x){var t=a;a=c;c=t;}return {l:a,r:c};}
+    function put(h,p,ms,left){h.style.transition=ms?'left '+ms+'ms ease,top '+ms+'ms ease,transform .18s ease':'none';h.style.left=(p.x-(left?100:30))+'px';h.style.top=(p.y-44)+'px';}
+    put(hR,{x:W+70,y:H*.6},0,false);put(hL,{x:-70,y:H*.6},0,true);void ov.offsetWidth;
+    function both(e,ms){if(!e)return vWait(10);put(hR,e.r,ms,false);put(hL,e.l,ms,true);return vWait((ms||0)+30);}
+    vWait(640).then(function(){return both(edges(o.sel),560);})
+      .then(function(){hR.classList.add('press');hL.classList.add('press');return vWait(220);})
+      .then(function(){run();return new Promise(function(res){
+        /* follow the waypoints (lift straight up, move clear of the machine, set down); each leg eases in and out */
+        var P=o.path||[o.from,o.to],L=[],tot=0;for(var i=1;i<P.length;i++){var d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]);L.push(d);tot+=d;}
+        var D=Math.max(1200,tot/(o.speed||200)*1000),t0=performance.now();
+        function posAt(k){var u=k*tot,i=0;while(i<L.length-1&&u>L[i]){u-=L[i];i++;}var q=L[i]?Math.min(1,u/L[i]):1,e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;return [0,1,2].map(function(j){return P[i][j]+(P[i+1][j]-P[i][j])*e;});}
+        (function f(){var k=Math.min(1,(performance.now()-t0)/D),p=posAt(k);
+          vEls(o.dest,scene).forEach(function(g){g.style.transform='translate3d('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px,'+p[2].toFixed(1)+'px)';});
+          both(edges(o.dest),0);if(k<1)setTimeout(f,40);else res();})();});})
+      .then(function(){var Z=(o.path||[o.to]).slice(-1)[0];vEls(o.dest,scene).forEach(function(g){g.style.transform='translate3d('+Z[0]+'px,'+Z[1]+'px,'+Z[2]+'px)';});hR.classList.remove('press');hL.classList.remove('press');return vWait(200);})
+      .then(function(){put(hR,{x:W+70,y:H*.7},420,false);put(hL,{x:-70,y:H*.7},420,true);return vWait(450);})
+      .then(function(){ov.remove();
+        if(o.after){var a2=vAim(v3,scene,o.after.sel,o.after);if(a2)setTimeout(function(){scene.style.transition=aim.tr0||'';},700);}
+        else{if(o.home)aim.orig=o.home();vBack(scene,aim);}
+        return vWait(650);})
+      .then(function(){VH.busy=false;document.body.classList.remove('vhbusy');})
+      .catch(function(e){console.error(e);ov.remove();VH.busy=false;document.body.classList.remove('vhbusy');});
+    return true;}
+  /* simple 3D box from faces; y is measured down (y0 = top, y1 = bottom) */
+  function vBox(x0,x1,y0,y1,z0,z1,c){var o='',cx=(x0+x1)/2,cy=(y0+y1)/2,cz=(z0+z1)/2,w=x1-x0,h=y1-y0,d=z1-z0;
+    function F(W,H,t,bg){return '<div style="position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;margin:'+(-H/2)+'px 0 0 '+(-W/2)+'px;transform:'+t+';background:'+bg+';backface-visibility:visible"></div>';}
+    if(c.bt)o+=F(w,d,'translate3d('+cx+'px,'+y1+'px,'+cz+'px) rotateX(90deg)',c.bt);
+    if(c.bk)o+=F(w,h,'translate3d('+cx+'px,'+cy+'px,'+z0+'px) rotateY(180deg)',c.bk);
+    if(c.lf)o+=F(d,h,'translate3d('+x0+'px,'+cy+'px,'+cz+'px) rotateY(-90deg)',c.lf);
+    if(c.rt)o+=F(d,h,'translate3d('+x1+'px,'+cy+'px,'+cz+'px) rotateY(90deg)',c.rt);
+    if(c.fr)o+=F(w,h,'translate3d('+cx+'px,'+cy+'px,'+z1+'px)',c.fr);
+    if(c.tp)o+=F(w,d,'translate3d('+cx+'px,'+y0+'px,'+cz+'px) rotateX(90deg)',c.tp);
+    return o;}
+  /* the gel waits in a staining box on the bench; a gloved hand lifts it out on a spatula and slides it onto the tray.
+     o: {st, host (model frame), B (bench level), box:[x,z], act, gel() -> the lab's gel element after act, target() -> [x,y,z] of that gel, tray (selector), after} */
+  function vSpatula(o){
+    var st=o.st,v3=st.querySelector('#v3d'),scene=st.querySelector('#scene');
+    if(VH.busy)return;o.act();var g=o.gel&&o.gel();
+    if(!g||VH.still||!v3||!v3.offsetWidth)return;
+    var gw=parseFloat(g.style.width)||60,gh=parseFloat(g.style.height)||45,gbg=g.style.background||'rgba(220,230,240,.7)',T=o.target(),B=o.B;
+    g.style.visibility='hidden';
+    var bx=o.box[0],bz=o.box[1],w2=gw/2+12,d2=gh/2+12,old=o.host.querySelector('#vGelBox');if(old)old.remove();
+    var wall='rgba(205,225,245,.38)',liq='rgba(120,170,225,.42)';
+    var box=document.createElement('div');box.id='vGelBox';box.style.cssText='position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d';
+    box.innerHTML='<div class="vgbi" style="position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:translate3d('+bx+'px,0,'+bz+'px)">'+
+      vBox(-w2,w2,B-18,B,-d2,d2,{bt:'rgba(190,210,235,.55)',bk:wall,lf:wall,rt:wall,fr:wall})+vBox(-w2+.5,w2-.5,B-11,B-11,-d2+.5,d2-.5,{tp:liq})+'</div>';
+    var bw=gw+8,bd=gh+8,sp=document.createElement('div');sp.style.cssText='position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d';
+    sp.innerHTML=vBox(-bw/2,bw/2,-.8,0,-bd/2,bd/2,{tp:'linear-gradient(135deg,#eef1f4,#a9b0ba)',bt:'#8d949e',fr:'#8d949e',rt:'#8d949e',lf:'#8d949e',bk:'#8d949e'})+
+      vBox(-5,5,-1.2,0,bd/2,bd/2+14,{tp:'#b8bec7',fr:'#8d949e',rt:'#8d949e',lf:'#8d949e'})+vBox(-3,3,-4,0,bd/2+14,bd/2+58,{tp:'#3a4458',fr:'#2a3242',rt:'#2a3242',lf:'#2a3242',bk:'#2a3242',bt:'#2a3242'})+
+      '<div class="vsg" style="position:absolute;left:0;top:0;width:'+gw+'px;height:'+gh+'px;margin:'+(-gh/2)+'px 0 0 '+(-gw/2)+'px;transform:translate3d(0,-1.2px,0) rotateX(90deg);background:'+gbg+';box-shadow:0 0 0 .5px rgba(120,135,160,.8)"></div>';
+    box.appendChild(sp);o.host.appendChild(box);
+    var hm=vMark(sp,0,-3,bd/2+48,'h'),bi=box.querySelector('.vgbi'),mL=vMark(bi,-w2,B-15,0,'L'),mR=vMark(bi,w2,B-15,0,'R');
+    function boxAt(p){box.style.transform='translate3d('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px,'+p[2].toFixed(1)+'px)';}
+    function spAt(p){sp.style.transform='translate3d('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px,'+p[2].toFixed(1)+'px)';}
+    var P0=[bx,B-6,bz];spAt(P0);
+    VH.busy=true;document.body.classList.add('vhbusy');
+    var aim=vAim(v3,scene,function(){return [box].concat(vEls(o.tray,scene));},{s:1.25,tilt:-42});
+    var ov=document.createElement('div');ov.className='vhov';ov.innerHTML=vHandSvg(null,'pinch')+vHandSvg(null,'grip')+vHandSvg(null,'grip');v3.appendChild(ov);var hand=ov.children[0],gR=ov.children[1],gL=ov.children[2];hand.classList.add('pinch');gL.classList.add('mir');
+    var W=v3.clientWidth,H=v3.clientHeight;
+    function hp(){var r=hm.getBoundingClientRect(),b=v3.getBoundingClientRect();return {x:r.left+1-b.left-v3.clientLeft,y:r.top+1-b.top-v3.clientTop};}
+    function place(p,ms){hand.style.transition=ms?'left '+ms+'ms ease,top '+ms+'ms ease,transform .18s ease':'none';hand.style.left=(p.x-18)+'px';hand.style.top=(p.y-24)+'px';return vWait((ms||0)+30);}
+    function at(m){var r=m.getBoundingClientRect(),b=v3.getBoundingClientRect();return {x:r.left+1-b.left-v3.clientLeft,y:r.top+1-b.top-v3.clientTop};}
+    function gput(h,p,ms,left){h.style.transition=ms?'left '+ms+'ms ease,top '+ms+'ms ease,transform .18s ease':'none';h.style.left=(p.x-(left?100:30))+'px';h.style.top=(p.y-44)+'px';}
+    function grips(ms){var a=at(mL),c=at(mR);if(a.x>c.x){var t=a;a=c;c=t;}gput(gL,a,ms,true);gput(gR,c,ms,false);return vWait((ms||0)+30);}
+    function gaway(ms){gput(gR,{x:W+70,y:H*.75},ms,false);gput(gL,{x:-70,y:H*.75},ms,true);return vWait((ms||0)+30);}
+    /* carry the staining box with both hands along waypoints (offsets from its spot on the bench) */
+    function boxPath(P,speed){return new Promise(function(res){var L=[],tot=0;for(var i=1;i<P.length;i++){var d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]);L.push(d);tot+=d;}
+      var D=Math.max(600,tot/speed*1000),t0=performance.now();
+      (function f(){var k=Math.min(1,(performance.now()-t0)/D),u=k*tot,i=0;while(i<L.length-1&&u>L[i]){u-=L[i];i++;}var q=L[i]?Math.min(1,u/L[i]):1,e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+        boxAt([0,1,2].map(function(j){return P[i][j]+(P[i+1][j]-P[i][j])*e;}));grips(0);if(k<1)setTimeout(f,40);else res();})();});}
+    function path(P,speed){return new Promise(function(res){var L=[],tot=0;for(var i=1;i<P.length;i++){var d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]);L.push(d);tot+=d;}
+      var D=Math.max(500,tot/speed*1000),t0=performance.now();
+      (function f(){var k=Math.min(1,(performance.now()-t0)/D),u=k*tot,i=0;while(i<L.length-1&&u>L[i]){u-=L[i];i++;}var q=L[i]?Math.min(1,u/L[i]):1,e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+        spAt([0,1,2].map(function(j){return P[i][j]+(P[i+1][j]-P[i][j])*e;}));place(hp(),0);if(k<1)setTimeout(f,40);else res();})();});}
+    place({x:W+70,y:H*.65},0);gaway(0);void hand.offsetWidth;
+    var hi=Math.min(B-50,T[1]-40),top=[T[0],T[1]+1.2,T[2]],IN=[[30,-85,270],[10,-45,60],[0,-22,0],[0,0,0]];
+    boxAt(IN[0]);grips(0);gR.classList.add('press');gL.classList.add('press');
+    vWait(650).then(function(){return boxPath(IN,170);})
+      .then(function(){gR.classList.remove('press');gL.classList.remove('press');return vWait(180);})
+      .then(function(){return gaway(400);})
+      .then(function(){return place(hp(),560);})
+      .then(function(){hand.classList.add('press');return vWait(200);})
+      .then(function(){return path([P0,[bx,hi,bz],[T[0],hi,T[2]],top],150);})
+      .then(function(){g.style.visibility='';var sg=sp.querySelector('.vsg');if(sg)sg.style.visibility='hidden';return vWait(120);})
+      .then(function(){return path([top,[top[0],top[1],top[2]+bd+6],[top[0],hi,top[2]+bd+6],[bx,hi,bz],P0],190);})
+      .then(function(){hand.classList.remove('press');return place({x:W+70,y:H*.7},420);})
+      .then(function(){return grips(520);})
+      .then(function(){gR.classList.add('press');gL.classList.add('press');return vWait(200);})
+      .then(function(){return boxPath(IN.slice().reverse(),190);})
+      .then(function(){return gaway(380);})
+      .then(function(){ov.remove();box.remove();
+        if(o.after){vAim(v3,scene,o.after.sel,o.after);setTimeout(function(){scene.style.transition=aim?aim.tr0||'':'';},700);}else if(aim)vBack(scene,aim);
+        return vWait(650);})
+      .then(function(){VH.busy=false;document.body.classList.remove('vhbusy');})
+      .catch(function(e){console.error(e);g.style.visibility='';ov.remove();box.remove();VH.busy=false;document.body.classList.remove('vhbusy');});}
+  /* wrap a lab action so the gloved hand does it on the model first */
+  function vHandFn(st,fn,o){return function(){var a=arguments,self=this;var q={};for(var k in o)q[k]=o[k];q.st=st;q.act=function(){return fn.apply(self,a);};if(!vHand(q))return;};}
+
+  /* pipette in the 3D cuvette close-up: tip goes below the surface first, then the level moves smoothly */
+  function vPipSvg(col){return '<svg viewBox="0 0 40 360" width="40" height="360" aria-hidden="true">'+
+    '<path d="M11 0h18v150l-3 46H14l-3-46z" fill="#4f6a8f" stroke="#2c3e59"/><path d="M14 0h4v150h-4z" fill="rgba(255,255,255,.25)"/>'+
+    '<path d="M13 196h14v6H13z" fill="#d7dde6" stroke="#8d97a6"/>'+
+    '<path class="vpl" d="M20 360z" fill="'+col+'" opacity=".85"/>'+
+    '<path d="M12 202h16l-6.6 156h-2.8z" fill="rgba(235,245,255,.42)" stroke="rgba(120,140,170,.8)" stroke-width="1"/></svg>';}
+  /* o: {host (#i3s), B0, from, to, col, setLvl(lv), done} levels are px above the cuvette bottom */
+  function vPip(o){
+    if(VH.still||!o.host){o.setLvl(o.to);o.done&&o.done();return;}
+    var add=o.to>o.from,el=document.createElement('div');el.className='vpip';
+    el.innerHTML='<div class="vpf">'+vPipSvg(o.col||'#9fc4f0')+'</div><div class="vpf" style="transform:rotateY(90deg)">'+vPipSvg(o.col||'#9fc4f0')+'</div>';
+    o.host.appendChild(el);var pl=el.querySelectorAll('.vpl');
+    function tipFill(f){/* f = 0..1 of the lower tip filled with liquid */var y=358-150*f,w=1.4+6.6*(358-y)/156;[].forEach.call(pl,function(p){p.setAttribute('d',f<=0?'M20 360z':'M'+(20-w)+' '+y.toFixed(1)+'h'+(2*w).toFixed(1)+'L21.4 358h-2.8z');});}
+    function tipY(lv){return o.B0-Math.max(10,lv-18);}
+    tipFill(add?1:0);
+    el.style.transition='none';el.style.opacity='0';el.style.transform='translate3d(0,'+(tipY(o.from)-300)+'px,0)';void el.offsetWidth;
+    el.style.transition='transform .6s ease,opacity .25s';el.style.opacity='1';el.style.transform='translate3d(0,'+tipY(o.from)+'px,0)';
+    vWait(650).then(function(){return new Promise(function(res){var t0=performance.now(),D=1300;(function f(){var k=Math.min(1,(performance.now()-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,lv=o.from+(o.to-o.from)*e;
+        o.setLvl(lv);tipFill(add?1-e:e);if(!add){el.style.transition='none';el.style.transform='translate3d(0,'+tipY(lv)+'px,0)';}
+        if(k<1)setTimeout(f,55);else res();})();});})
+      .then(function(){el.style.transition='transform .5s ease,opacity .3s ease .25s';el.style.transform='translate3d(0,'+(tipY(o.to)-320)+'px,0)';el.style.opacity='0';return vWait(560);})
+      .then(function(){el.remove();if(o.done)o.done();});}
+
+  /* the scientist asks a multiple-choice question in a dialog (graphs, colour wheel, names) */
+  function sciPick(o){
+    var old=document.getElementById('sciPick');if(old)old.remove();
+    var d=document.createElement('div');d.id='sciPick';d.className='sqz';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Question from the scientist');
+    d.innerHTML='<div class="sqin"><div class="sqh"><div><b class="px" style="font-size:.7rem">The scientist asks</b><p>'+o.q+'</p></div><button class="b sqx" type="button" aria-label="Close the question">&times;</button></div><div class="sqb">'+o.html+'</div><div class="sqfb" aria-live="polite"></div></div>';
+    document.body.appendChild(d);var fk=d.querySelector('.sqfb'),fin=false;
+    function close(){d.remove();if(!fin&&o.onClose)o.onClose();if(!fin&&o.host&&!o.host.querySelector('.sqagain')){var b=document.createElement('button');b.type='button';b.className='b sqagain';b.textContent='Answer the scientist';b.onclick=function(){b.remove();sciPick(o);};var h=o.host.querySelector('#labHint');if(h)h.insertAdjacentElement('afterend',b);else o.host.prepend(b);}}
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.sqx')){close();return;}if(fin)return;var b=e.target.closest('[data-pick]');if(!b)return;
+      [].forEach.call(d.querySelectorAll('[data-pick]'),function(x){x.classList.remove('sel');});b.classList.add('sel');
+      var r=o.onPick(b.getAttribute('data-pick'),fk,b);if(r&&r.done){fin=true;b.classList.add('ok');fk.classList.add('ok');setTimeout(function(){d.remove();},r.ms||2600);}});
+    d.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')close();else if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('g[data-pick]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+    var f=d.querySelector('[data-pick]');if(f&&f.focus)f.focus();
+    if(o.host){var a=o.host.querySelector('.sqagain');if(a)a.remove();}
+    if(typeof figAct==='function')figAct('wave',o.say||null,2200);
+    return d;}
+  /* small spectrum chart for the choices: pts = [[nm,Abs],...] */
+  function sciSpec(pts,lab,o){o=o||{};var x0=o.x0||220,x1=o.x1||600,mx=o.max||Math.max(.05,Math.max.apply(null,pts.map(function(p){return p[1];})))*1.1,W=220,H=110;
+    var X=function(n){return 26+(n-x0)/(x1-x0)*(W-34);},Y=function(a){return H-18-Math.max(0,a)/mx*(H-30);};
+    var d=pts.filter(function(p){return p[0]>=x0&&p[0]<=x1;}).map(function(p,i){return (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);}).join('');
+    var ax='';[250,300,350,400,450,500,550].forEach(function(n){if(n>x0&&n<x1)ax+='<line x1="'+X(n)+'" x2="'+X(n)+'" y1="'+(H-18)+'" y2="'+(H-14)+'" stroke="#667"/><text x="'+X(n)+'" y="'+(H-4)+'" font-size="8" text-anchor="middle" fill="#445">'+n+'</text>';});
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+(lab||'Spectrum')+'"><rect x="26" y="8" width="'+(W-34)+'" height="'+(H-26)+'" fill="#fbfcfe" stroke="#9aa6b8"/>'+ax+'<text x="4" y="14" font-size="8" fill="#445">Abs</text><path d="'+d+'" fill="none" stroke="'+(o.col||'#2f6fd0')+'" stroke-width="2"/></svg>';}
+  /* colour wheel: absorbed colour by wavelength */
+  var VCOL=[['violet','Violet',380,435,'#8b3fd9','yellow-green'],['blue','Blue',435,480,'#2f5fe6','yellow'],['cyan','Blue-green',480,500,'#1fb0b8','orange-red'],['green','Green',500,560,'#2fae4a','red to pink (magenta)'],['yellow','Yellow',560,590,'#e8cf2a','violet-blue'],['orange','Orange',590,625,'#f08a24','blue'],['red','Red',625,750,'#d9342b','blue-green']];
+  function vColOf(nm){if(nm<380)return 'uv';for(var i=0;i<VCOL.length;i++)if(nm<VCOL[i][3])return VCOL[i][0];return 'ir';}
+  function vWheel(){var o='<svg viewBox="-110 -110 220 220" class="sqwheel" role="group" aria-label="Colour wheel">',n=VCOL.length;
+    VCOL.forEach(function(c,i){var a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,R=104,r=44,p=function(a,rr){return (rr*Math.cos(a)).toFixed(2)+' '+(rr*Math.sin(a)).toFixed(2);},am=(a0+a1)/2;
+      o+='<g data-pick="'+c[0]+'" tabindex="0" role="button" aria-label="'+c[1]+' light, '+c[2]+' to '+c[3]+' nm"><path d="M'+p(a0,r)+'L'+p(a0,R)+'A'+R+' '+R+' 0 0 1 '+p(a1,R)+'L'+p(a1,r)+'A'+r+' '+r+' 0 0 0 '+p(a0,r)+'z" fill="'+c[4]+'" stroke="#fff" stroke-width="2"/>'+
+        '<text x="'+(74*Math.cos(am)).toFixed(1)+'" y="'+(74*Math.sin(am)-2).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+(c[0]==='yellow'||c[0]==='cyan'?'#222':'#fff')+'">'+c[1]+'</text><text x="'+(74*Math.cos(am)).toFixed(1)+'" y="'+(74*Math.sin(am)+8).toFixed(1)+'" text-anchor="middle" font-size="7" fill="'+(c[0]==='yellow'||c[0]==='cyan'?'#222':'#fff')+'">'+c[2]+'-'+c[3]+'</text></g>';});
+    o+='<g data-pick="uv" tabindex="0" role="button" aria-label="No visible colour: it only absorbs ultraviolet"><circle r="41" fill="#f3f4f8" stroke="#9aa6b8"/><text y="-6" text-anchor="middle" font-size="8.5" font-weight="700" fill="#333">No visible</text><text y="5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#333">colour</text><text y="16" text-anchor="middle" font-size="7" fill="#555">(UV only)</text></g></svg>';return o;}
   function figAct(pose,say,ms){
     var tok=FIG.tok=(FIG.tok||0)+1;if(pose==='dance')FIG.move=pick(['disco','robot','shimmy','jump','sprinkler','conga','bounce','runningman','shuffle','twist','floss']);
     FIG.pose=pose;FIG.t=0;if(say!==null)figSay(say);clearInterval(FIG.timer);figDraw();
@@ -1244,7 +1521,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     function norm(){S.rot=((S.rot+180)%360+360)%360-180;paint();void scene.offsetWidth;}
     function viewTo(r,t){if(!back)back=[((S.rot+180)%360+360)%360-180,S.tilt];norm();if(r-S.rot>180)r-=360;if(S.rot-r>180)r+=360;glide(r,t);}
     function viewBack(){if(!back)return;var b=back;back=null;norm();var r=b[0];if(r-S.rot>180)r-=360;if(S.rot-r>180)r+=360;glide(r,b[1]);}
-    function atBack(f){if(Math.cos((S.rot-180)*Math.PI/180)>.35){f();return;}S.busy=true;upd();viewTo(165,-14);setTimeout(function(){if(!alive())return;f();setTimeout(function(){S.busy=false;if(!alive())return;viewBack();upd();},1100);},850);}
+    function atBack(f){if(S.handing||Math.cos((S.rot-180)*Math.PI/180)>.35){f();return;}S.busy=true;upd();viewTo(165,-14);setTimeout(function(){if(!alive())return;f();setTimeout(function(){S.busy=false;if(!alive())return;viewBack();upd();},1100);},850);}
 
     /* ---- lid, cells, USB, power ---- */
     function showCell(){var e=$('u80cS');if(S.cuv){var q=U80S.filter(function(s){return s.id===S.cuv;})[0];e.style.setProperty('--liq',q?q.liq:'#cfe3fa');e.style.opacity=1;e.style.transform='translateY(0)';}else{e.style.opacity=0;e.style.transform='translateY(-150px)';}}
@@ -1299,11 +1576,14 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         },340);})();});
     }
     function rock(){$('u80rock').className='u80p'+(S.phase==='off'?'':' on');}
+    var power0=power,usb0=usb;
+    power=function(){if(S.busy)return power0();vHand({st:st,sel:'[data-hit="power"]',pose:'point',act:function(){S.handing=true;try{power0();}finally{S.handing=false;}}});};
+    usb=function(){if(S.busy)return usb0();vHand({st:st,sel:'[data-hit="usb"]',reveal:'#u80usb',pose:'pinch',item:S.usb?null:'usb',act:function(){S.handing=true;try{usb0();}finally{S.handing=false;}}});};
     $('u80pow').onclick=power;
 
     /* ---- cell condition ---- */
     var conds={};
-    function getCond(id){if(!conds[id]){var r=Math.random();conds[id]={smudge:Math.random()<.55,bub:Math.random()<.4,low:r<.2,over:r>=.2&&r<.35,turned:Math.random()<.45,sides:0};}return conds[id];}
+    function getCond(id){if(!conds[id]){var r=Math.random();var fl=vFlaw();conds[id]={smudge:fl.smudge,bub:fl.bub,low:r<.2,over:r>=.2&&r<.35,turned:Math.random()<.45,sides:0};}return conds[id];}
     window.__U80C=conds;
     var ic=document.getElementById('ic'),info=document.getElementById('iinfo'),inspId='blank';
     var I3still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1311,7 +1591,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     function isClean(){var c=getCond(inspId);return c&&!c.smudge&&!c.bub&&!c.low&&!c.over&&!c.turned&&c.sides===15;}
     /* 6 px per mm: a 12.5 x 12.5 x 45 mm cuvette; levels in px from the bottom */
     var i3CW=75,i3CH=270,i3WALL=6,i3BEAMH=72,i3MINH=120,i3MAXH=228;
-    function i3LvlOf(c){return c.low?54:(c.over?262:i3OneOf()?172:203);}
+    function i3LvlOf(c){if(c.lvA!=null)return c.lvA;return c.low?54:(c.over?262:i3OneOf()?172:203);}
     function i3OneOf(){return vol.value==='1';}
     function i3face(w,h,t,bg,inner,ex){return '<div class="i3f" style="width:'+w+'px;height:'+h+'px;margin:'+(-h/2)+'px 0 0 '+(-w/2)+'px;transform:'+t+';background:'+bg+';'+(ex||'')+'">'+(inner||'')+'</div>';}
     function i3box(x0,x1,y0,y1,z0,z1,s){/* y measured up from the cuvette bottom */
@@ -1427,8 +1707,8 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
             b.dy=(top-b.d0)*q*q;b.x+=Math.sin(b.wob+k*18)*.25;b.s=q>.92?Math.max(0,1-(q-.92)/.08):1;});},
             function(){fg.className='i3fing';c.bub=false;c.bubs=null;buildI3();i3LockI3(false);fb.textContent='Tapped it twice. The bubbles floated up and popped at the surface.';});
         },640);},I3still?0:420);};
-    document.getElementById('bTop').onclick=function(){if(I3.busy)return;var c=getCond(inspId);if(c.low)c.low=false;else c.over=true;fb.textContent=c.over?'Added too much. It is nearly full now and would spill.':'Topped up to the mark.';buildI3();};
-    document.getElementById('bDrain').onclick=function(){if(I3.busy)return;var c=getCond(inspId);if(c.over)c.over=false;else c.low=true;fb.textContent=c.low?'Removed too much. The beam would pass above the liquid.':'Removed the excess. It is at the mark.';buildI3();};
+    document.getElementById('bTop').onclick=function(){if(I3.busy)return;var c=getCond(inspId),f0=i3LvlOf(c);if(c.low)c.low=false;else c.over=true;var t0=i3LvlOf(c),msg=c.over?'Added too much. It is nearly full now and would spill.':'Topped up to the mark.';i3LockI3(true);c.lvA=f0;fb.textContent='Pipette tip goes below the surface first, then it dispenses slowly.';vPip({host:ic.querySelector('#i3s'),B0:i3CH/2,from:f0,to:t0,col:'#9fc4f0',setLvl:function(v){c.lvA=v;buildI3();},done:function(){c.lvA=null;i3LockI3(false);fb.textContent=msg;buildI3();}});};
+    document.getElementById('bDrain').onclick=function(){if(I3.busy)return;var c=getCond(inspId),f0=i3LvlOf(c);if(c.over)c.over=false;else c.low=true;var t0=i3LvlOf(c),msg=c.low?'Removed too much. The beam would pass above the liquid.':'Removed the excess. It is at the mark.';i3LockI3(true);c.lvA=f0;fb.textContent='Pipette tip goes below the surface first, then it draws liquid up slowly.';vPip({host:ic.querySelector('#i3s'),B0:i3CH/2,from:f0,to:t0,col:'#9fc4f0',setLvl:function(v){c.lvA=v;buildI3();},done:function(){c.lvA=null;i3LockI3(false);fb.textContent=msg;buildI3();}});};
     function good(id){inspId=id;return isClean();}
 
     /* ---- the measurement: one beam through the cell, lamp drift removed by the monitor beam ---- */
@@ -1744,7 +2024,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         FC(2*cw,2*cd,'translate3d(0,'+(fy+th+ch)+'px,0) rotateX(90deg)','#222428')+
         FC(1500,1500,'translate3d(0,'+(fy+th+ch+1)+'px,0) rotateX(90deg)','radial-gradient(circle,#b9c2d1,#cfd6e2 70%)');
       var bench='<div class="bench" style="position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d">'+
-        F(2*bw,2*bd,'translate3d(0,'+fy+'px,0) rotateX(90deg)','linear-gradient(#2b2d33,#16171a)')+
+        (function(){var o='',n=6,tw=2*bw/n,td=2*bd/n;for(var i=0;i<n;i++)for(var j=0;j<n;j++){var k=j/(n-1),c=[43+(22-43)*k,45+(23-45)*k,51+(26-51)*k].map(Math.round);o+=F(tw+.6,td+.6,'translate3d('+(-bw+tw*(i+.5)).toFixed(1)+'px,'+fy+'px,'+(-bd+td*(j+.5)).toFixed(1)+'px) rotateX(90deg)','rgb('+c.join(',')+')');}return o;})()+
         F(2*bw,th,'translate3d(0,'+(fy+th/2)+'px,'+bd+'px)','#0e0f11')+
         F(2*bw,th,'translate3d(0,'+(fy+th/2)+'px,'+(-bd)+'px) rotateY(180deg)','#0b0c0d')+
         F(2*bd,th,'translate3d('+(-bw)+'px,'+(fy+th/2)+'px,0) rotateY(-90deg)','#0c0d0f')+
@@ -2044,6 +2324,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       if(S.save&&S.save.writing){say('Do not pull the USB stick out while data is being written.');return;}
       S.usb=!S.usb;$('u19usb').style.display=S.usb?'':'none';say(S.usb?'USB stick in the port at the front right corner. The USB mark on the screen lights up.':'USB stick taken out.');render();upd();
     }
+    var usb0=usb;usb=function(){if(S.busy)return usb0();vHand({st:st,sel:'[data-hit="usb"]',reveal:'#u19usb',pose:'pinch',item:S.usb?null:'usb',act:usb0});};
     $('u19usbb').onclick=usb;
     var CHK=['LSI Initialize','ROM Check','RAM Check','Filter Initialize','Lamp Motor Initialize','WL Motor Initialize','WI Energy','0-Order Light Search','D2 Energy','WL Check'];
     function wipeRun(){S.tok++;S.run=null;S.ov=null;S.scr='menu';S.tab='params';S.sub=3;S.opn=false;S.pk=null;S.curve=null;S.peaks=null;S.base=null;S.zero=null;S.save=null;S.tbl=[];S.yv=null;S.cur=null;S.P=P0();S.wl=500;S.k=1;S.last=null;}
@@ -2067,11 +2348,12 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         render();upd();
       },330);})();
     }
+    var power0=power;power=function(){if(S.busy)return power0();vHand({st:st,sel:'[data-hit="power"]',pose:'point',act:power0});};
     $('u19pow').onclick=power;
 
     /* ---- cell condition ---- */
     var conds={};
-    function getCond(id){if(!conds[id]){var r=Math.random();conds[id]={smudge:Math.random()<.55,bub:Math.random()<.4,low:r<.2,over:r>=.2&&r<.35,turned:Math.random()<.45,sides:0};}return conds[id];}
+    function getCond(id){if(!conds[id]){var r=Math.random();var fl=vFlaw();conds[id]={smudge:fl.smudge,bub:fl.bub,low:r<.2,over:r>=.2&&r<.35,turned:Math.random()<.45,sides:0};}return conds[id];}
     window.__U19C=conds;
     var ic=document.getElementById('ic'),info=document.getElementById('iinfo'),inspId='blank';
     var I3still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2079,7 +2361,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     function isClean(){var c=getCond(inspId);return c&&!c.smudge&&!c.bub&&!c.low&&!c.over&&!c.turned&&c.sides===15;}
     /* 6 px per mm: a 12.5 x 12.5 x 45 mm cuvette; levels in px from the bottom */
     var i3CW=75,i3CH=270,i3WALL=6,i3BEAMH=72,i3MINH=120,i3MAXH=228;
-    function i3LvlOf(c){return c.low?54:(c.over?262:203);}
+    function i3LvlOf(c){if(c.lvA!=null)return c.lvA;return c.low?54:(c.over?262:203);}
     function i3OneOf(){return false;}
     function i3face(w,h,t,bg,inner,ex){return '<div class="i3f" style="width:'+w+'px;height:'+h+'px;margin:'+(-h/2)+'px 0 0 '+(-w/2)+'px;transform:'+t+';background:'+bg+';'+(ex||'')+'">'+(inner||'')+'</div>';}
     function i3box(x0,x1,y0,y1,z0,z1,s){/* y measured up from the cuvette bottom */
@@ -2195,8 +2477,8 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
             b.dy=(top-b.d0)*q*q;b.x+=Math.sin(b.wob+k*18)*.25;b.s=q>.92?Math.max(0,1-(q-.92)/.08):1;});},
             function(){fg.className='i3fing';c.bub=false;c.bubs=null;buildI3();i3LockI3(false);fb.textContent='Tapped it twice. The bubbles floated up and popped at the surface.';});
         },640);},I3still?0:420);};
-    document.getElementById('bTop').onclick=function(){if(I3.busy)return;var c=getCond(inspId);if(c.low)c.low=false;else c.over=true;fb.textContent=c.over?'Added too much. It is nearly full now and would spill.':'Topped up to about three-quarters.';buildI3();};
-    document.getElementById('bDrain').onclick=function(){if(I3.busy)return;var c=getCond(inspId);if(c.over)c.over=false;else c.low=true;fb.textContent=c.low?'Removed too much. The beam would pass above the liquid.':'Removed the excess. It is about three-quarters full.';buildI3();};
+    document.getElementById('bTop').onclick=function(){if(I3.busy)return;var c=getCond(inspId),f0=i3LvlOf(c);if(c.low)c.low=false;else c.over=true;var t0=i3LvlOf(c),msg=c.over?'Added too much. It is nearly full now and would spill.':'Topped up to about three-quarters.';i3LockI3(true);c.lvA=f0;fb.textContent='Pipette tip goes below the surface first, then it dispenses slowly.';vPip({host:ic.querySelector('#i3s'),B0:i3CH/2,from:f0,to:t0,col:'#9fc4f0',setLvl:function(v){c.lvA=v;buildI3();},done:function(){c.lvA=null;i3LockI3(false);fb.textContent=msg;buildI3();}});};
+    document.getElementById('bDrain').onclick=function(){if(I3.busy)return;var c=getCond(inspId),f0=i3LvlOf(c);if(c.over)c.over=false;else c.low=true;var t0=i3LvlOf(c),msg=c.low?'Removed too much. The beam would pass above the liquid.':'Removed the excess. It is about three-quarters full.';i3LockI3(true);c.lvA=f0;fb.textContent='Pipette tip goes below the surface first, then it draws liquid up slowly.';vPip({host:ic.querySelector('#i3s'),B0:i3CH/2,from:f0,to:t0,col:'#9fc4f0',setLvl:function(v){c.lvA=v;buildI3();},done:function(){c.lvA=null;i3LockI3(false);fb.textContent=msg;buildI3();}});};
     function good(id){inspId=id;return isClean();}
 
     /* ---- the measurement ---- */
@@ -2252,7 +2534,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       if(!w.s||!w.r){say('Auto Zero needs the blank in both holders.');return;}
       S.run='zero';render();upd();
       later(function(){S.run=null;var v=noisy(w,nm,5e-5);
-        if(S.scr==='phot'){S.zero={v:v,wl:S.wl,w:w};say(w.s.id==='blankS'?'Auto Zero done: '+nm.toFixed(1)+' nm now reads 0.000 with the blank.':'You zeroed on the sample, so the sample will read 0. Put the blank in and press Auto Zero again.');}
+        if(S.scr==='phot'){S.zero={v:v,wl:S.wl,w:w,n:(S.zn=(S.zn||0)+1)};say(w.s.id==='blankS'?'Auto Zero done: '+nm.toFixed(1)+' nm now reads 0.000 with the blank.':'You zeroed on the sample, so the sample will read 0. Put the blank in and press Auto Zero again.');}
         else{S.az=v-(S.base?raw(S.base.w,nm):0);say('Auto Zero sets this one wavelength to zero. A spectrum needs Base Corr., which corrects the whole range.');}
         render();upd();},900);
     }
@@ -2277,8 +2559,8 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       if(!S.zero||S.zero.wl!==S.wl){S.ov={t:'msg',h:'Assist',m:S.zero?'The wavelength changed after the last Auto Zero. Put the blank in and press Auto Zero again.':'Auto Zero has not been done. Put the blank in the sample holder and press Auto Zero first.'};render();return;}
       if(S.tbl.length>=400){say('The table is full (400 readings).');return;}
       var w=grab();S.run='read';S.tab='table';render();upd();
-      later(function(){S.run=null;var v=noisy(w,S.wl,6e-5)-S.zero.v;S.last={w:w,v:v,id:w.s.id,wl:S.wl};S.tbl.push({n:S.tbl.length+1,name:'SAMPLE'+(S.tbl.length+1),a:v,k:v*S.k,id:w.s.id,wl:S.wl});
-        render();upd();say('Reading added to the Photo. Table.');},1100);
+      later(function(){S.run=null;var v=noisy(w,S.wl,6e-5)-S.zero.v;S.last={w:w,v:v,id:w.s.id,wl:S.wl};S.tbl.push({n:S.tbl.length+1,name:'SAMPLE'+(S.tbl.length+1),a:v,k:v*S.k,id:w.s.id,wl:S.wl,z:S.zero.n});
+        render();upd();var nr=reps().length;var mine=isMys(w.s.id)&&S.curve&&w.s.id===S.curve.id;say(mine&&nr<3?'Reading '+nr+' of 3 added to the Photo. Table. Press Start again (leave the cell where it is).':mine&&nr===3?'Reading 3 of 3 added. The scientist has a question for you.':'Reading added to the Photo. Table.');},1100);
     }
 
     /* ---- touch screen ---- */
@@ -2389,7 +2671,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       if(k==='home'){S.scr='menu';S.opn=false;S.pk=null;S.save=null;S.ov=null;}
       else if(k==='spec'){S.scr='spec';S.tab='params';S.sub=3;S.L.mode=true;say('Spectrum mode. Set the scan on the Parameters tab.');}
       else if(k==='photsub')S.scr='psub';
-      else if(k==='phot'){S.scr='phot';S.tab='params';S.sub=3;say('Photometric mode measures at one wavelength.');}
+      else if(k==='phot'){S.scr='phot';S.tab='params';S.sub=3;say('Photometric mode measures at one wavelength. The scan was a quick survey; the number you report comes from here: zeroed on the blank at exactly this wavelength, with repeat readings logged in the Photo. Table.');}
       else if(k==='tab'){S.tab=v;S.opn=false;S.save=null;}
       else if(k==='sub')S.sub=+v;
       else if(k==='n')return pad(v);
@@ -2436,20 +2718,49 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     /* ---- the scientist's question ---- */
     function isMys(id){return !!id&&/^[A-E]$/.test(id);}
     function closeAsk(){if(FIG.ask)figAskClose();}
-    function photoOk(){var l=S.last;return !!(l&&isMys(l.id)&&S.zero&&l.wl===S.wl&&S.peaks&&S.peaks.some(function(p){return Math.abs(p[0]-l.wl)<=2;}));}
+    function reps(){if(!S.zero||!S.curve)return [];return S.tbl.filter(function(r){return r.z===S.zero.n&&r.wl===S.wl&&r.id===S.curve.id;});}
+    function avg3(){var r=reps().slice(-3);return r.length<3?null:(r[0].a+r[1].a+r[2].a)/3;}
+    function photoOk(){var l=S.last;return !!(l&&isMys(l.id)&&S.zero&&l.wl===S.wl&&S.peaks&&S.peaks.some(function(p){return Math.abs(p[0]-l.wl)<=2;})&&reps().length>=3);}
     function askNow(){
       if(!S.seen.photo||S.seen.ask||FIG.ask||!photoOk())return;var l=S.last;
-      figAskOpen('What absorbance did you get for sample '+l.id+' at '+l.wl.toFixed(1)+' nm?',function(v,fk){
-        var l=S.last,x=parseFloat(v);if(!l||!photoOk()){fk.textContent='Measure the sample at its peak again first.';return {};}
-        if(isNaN(x)){fk.textContent='Type the number from the Photo. Table.';return {};}
+      figAskOpen('You took three readings of sample '+l.id+' at '+l.wl.toFixed(1)+' nm. What is their average absorbance?',function(v,fk){
+        var l=S.last,x=parseFloat(v),av=avg3();if(!l||!photoOk()||av===null){fk.textContent='Take three readings of the sample at its peak first.';return {};}
+        if(isNaN(x)){fk.textContent='Add the last three Abs values in the Photo. Table and divide by 3.';return {};}
         var tr=ideal(l.id,l.wl),tol=Math.max(.02,.03*tr);
-        if(Math.abs(l.v-tr)>tol){var c=why();fk.textContent=(Math.abs(x-l.v)<=.005?'That is what the table says, but it is not right for this sample. ':'That does not look right. ')+(c.length?'Likely cause: '+c.join('; ')+'. ':'')+'Fix it and measure again. If you touched the blank, Auto Zero first.';return {};}
-        if(Math.abs(x-tr)>tol){fk.textContent='Not what I expected. Read the Abs column of the last row in the Photo. Table.';return {};}
-        S.L.ask=true;reveal(l);setTimeout(function(){figAct('cheer','Correct!',2600);},50);upd();return {done:true};});
-      var q=$('figIn');if(q)q.setAttribute('aria-label','Absorbance');
+        if(Math.abs(av-tr)>tol){var c=why();fk.textContent=(Math.abs(x-av)<=.006?'That is the average of your table, but it is not right for this sample. ':'That does not look right. ')+(c.length?'Likely cause: '+c.join('; ')+'. ':'')+'Fix it and measure again. If you touched the blank, Auto Zero first.';return {};}
+        if(Math.abs(x-av)>.006){fk.textContent='Not what I expected. Average the Abs column of the last three rows in the Photo. Table.';return {};}
+        S.L.ask=true;S.L.avg=av;setTimeout(function(){figAct('cheer','Correct!',2600);},50);upd();return {done:true};});
+      var q=$('figIn');if(q)q.setAttribute('aria-label','Average absorbance');
+    }
+    function baseName(s){return s.name.replace(/,.*$/,'').replace(/\s*\(.*\)$/,'');}
+    function refPts(id){var q=[];for(var n=600;n>=220;n-=4)q.push([n,ideal(id,n)]);return q.reverse();}
+    function askIdent(){
+      if(S.asking||!S.curve||!isMys(S.curve.id)||document.getElementById('sciPick'))return;S.asking='ident';
+      var mine=S.curve.pts.filter(function(p,i){return i%Math.max(1,Math.round(2/S.curve.st))===0;}).map(function(p){return [p[0],p[1]];}).reverse();
+      var opts=U19S.slice().sort(function(){return Math.random()-.5;});
+      var pk=(S.peaks||[]).map(function(p){return p[0].toFixed(1);}).join(', ');
+      sciPick({host:st,say:'Which compound is it?',q:'Nice scan. These are reference spectra from our compound library. Which one is sample '+S.curve.id+'? Match the peak positions and the overall shape.',
+        html:'<div class="sqmine"><b>Your scan: sample '+S.curve.id+'</b>'+(pk?' (peaks at '+pk+' nm)':'')+sciSpec(mine,'Your scan',{col:'#c0271d'})+'</div><div class="sqgrid">'+
+          opts.map(function(s){return '<button type="button" class="sqopt" data-pick="'+s.id+'"><b>'+baseName(s)+'</b>'+sciSpec(refPts(s.id),baseName(s))+'</button>';}).join('')+'</div>',
+        onPick:function(v,fk){var s=U19S.filter(function(q){return q.id===v;})[0];
+          if(!S.curve||v!==S.curve.id){var mx=refPts(v).reduce(function(m,p){return p[1]>m[1]?p:m;},[0,-1]);fk.textContent='Not a match: '+baseName(s)+' has its main peak near '+Math.round(mx[0])+' nm. Compare where your peaks are'+(pk?' ('+pk+' nm)':'')+'.';return {};}
+          S.L.ident=S.L.peak;S.asking=null;fk.textContent='Yes, it is '+baseName(s)+'. Now I need a number I can report: set Photometric to the peak, Auto Zero on the blank at that wavelength, and take three readings. I want the average.';
+          figAct('cheer','That is the one!',2600);setTimeout(upd,40);return {done:true,ms:4200};},onClose:function(){S.asking=null;}});
+    }
+    function visPeak(id){var b=[0,-1];for(var n=400;n<=700;n+=1){var a=ideal(id,n);if(a>b[1])b=[n,a];}var all=0;for(var m=220;m<=700;m+=2)all=Math.max(all,ideal(id,m));return (b[0]<=403||b[1]<.05||b[1]<.12*all)?null:b;}
+    function askColor(){
+      if(S.asking||!S.curve||!isMys(S.curve.id)||document.getElementById('sciPick'))return;S.asking='color';
+      var id=S.curve.id,vp=visPeak(id),ans=vp?vColOf(vp[0]):'uv';
+      sciPick({host:st,say:'What colour does it absorb?',q:'Our lab is choosing a light colour for a quick visual check of this compound. Look at the visible part of your spectrum (400 nm and up): which colour of visible light does it absorb the most? (Absorbed colour, not the colour you see.)',
+        html:'<div class="sqmine"><b>Your scan: sample '+id+'</b>'+sciSpec(S.curve.pts.filter(function(p,i){return i%Math.max(1,Math.round(2/S.curve.st))===0;}).map(function(p){return [p[0],p[1]];}).reverse(),'Your scan',{col:'#c0271d'})+'</div>'+vWheel(),
+        onPick:function(v,fk){var ok=v===ans;if(!ok&&vp){[[-6],[6]].forEach(function(d){if(vColOf(vp[0]+d[0])===v)ok=true;});}
+          if(!ok){fk.textContent=v==='uv'?'Look again above 400 nm: there is a band there.':(vp?'Not quite. Find the tallest point above 400 nm and read its wavelength off the axis.':'Look again: is there any band at all above 400 nm?');return {};}
+          var c=VCOL.filter(function(q){return q[0]===ans;})[0];
+          fk.textContent=ans==='uv'?'Right: it only absorbs ultraviolet light, so the solution looks colourless. A colour check will not work for this one.':'Right: it absorbs '+c[1].toLowerCase()+' light (peak near '+Math.round(vp[0])+' nm), so the solution looks '+c[5]+'. That is the complementary colour on the wheel.';
+          S.L.color=true;S.asking=null;reveal(S.last);figAct('cheer','Exactly!',2600);setTimeout(upd,40);return {done:true,ms:4800};},onClose:function(){S.asking=null;}});
     }
     function reveal(l){var s=U19S.filter(function(q){return q.id===l.id;})[0];
-      $('u19rev').innerHTML='<b>Sample '+s.id+': '+s.name+'</b><br>'+s.note+'<br>You measured '+l.v.toFixed(3)+' Abs at '+l.wl.toFixed(1)+' nm. A perfect run would give '+ideal(l.id,l.wl).toFixed(3)+'.';}
+      $('u19rev').innerHTML='<b>Sample '+s.id+': '+s.name+'</b><br>'+s.note+'<br>Your average of three readings was '+(S.L.avg!=null?S.L.avg:l.v).toFixed(3)+' Abs at '+l.wl.toFixed(1)+' nm. A perfect run would give '+ideal(l.id,l.wl).toFixed(3)+'.';}
     window.__U19T={ideal:ideal,peaks:function(id){var q=[];for(var n=600;n>=220;n--)q.push([n,ideal(id,n)]);return pick({pts:q,st:1},1);},good:good,act:act};
 
     /* ---- checklist ---- */
@@ -2465,10 +2776,12 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       ['swap','Swap the front blank for a mystery sample','Open the lid, Remove the front blank, then Inspect and Load a mystery sample. Leave the reference blank in.',function(){return S.ref&&isMys(S.cuv);}],
       ['scan','Scan the sample','Close the lid and tap Start.',function(){return S.curve&&S.curve.done&&isMys(S.curve.id);}],
       ['peak','Find the peak with Peak Pick','Tap Operations, then Peak Pick, then open the Peak tab.',function(){return S.peaks&&S.curve&&S.L.peak===S.curve.id&&isMys(S.L.peak);}],
+      ['ident','Tell the scientist which compound it is','Compare your scan with the reference spectra in the scientist\'s question and pick the match. (Closed it? Press Answer the scientist above.)',function(){return !!S.L.ident&&S.L.ident===S.L.peak;}],
       ['wl','Set the peak wavelength in Photometric mode','Tap the grid button, then Photometric twice, and enter the peak as the Wavelength. The grid button is at the bottom left of the touch screen. Leave K Factor at 1.',function(){return S.scr==='phot'&&S.peaks&&S.peaks.some(function(p){return Math.abs(p[0]-S.wl)<=2;});}],
-      ['zero','Put the blank back and Auto Zero','Swap the sample for the sample-holder blank, close the lid and tap Auto Zero.',function(){return S.zero&&S.zero.wl===S.wl&&S.zero.w.s.id==='blankS';}],
-      ['photo','Measure the sample at its peak','Swap the blank for the same mystery sample, close the lid and tap Start. The reading goes into the Photo. Table.',function(){return photoOk()&&S.last.id===S.curve.id;}],
-      ['ask','Answer the scientist','Type the absorbance from the Photo. Table into the question on the 3D view.',function(){return S.L.ask;}],
+      ['zero','Put the blank back and Auto Zero at this wavelength','Photometric readings always need an Auto Zero on the blank first, at exactly the wavelength you set. Swap the sample for the sample-holder blank, close the lid and tap Auto Zero.',function(){return S.zero&&S.zero.wl===S.wl&&S.zero.w.s.id==='blankS';}],
+      ['photo','Measure the sample at its peak 3 times','Swap the blank for the same mystery sample, close the lid and tap Start three times. This is why Photometric mode exists: the scan was a quick survey, while here the wavelength is fixed and zeroed, and repeat readings go into the Photo. Table for reporting.',function(){return photoOk()&&S.last.id===S.curve.id;}],
+      ['ask','Answer the scientist','Average the last three Abs readings in the Photo. Table and type it into the question on the 3D view.',function(){return S.L.ask;}],
+      ['color','Answer the colour question','Pick on the colour wheel which colour of visible light the compound absorbs most (or none, if it only absorbs UV).',function(){return S.L.color;}],
       ['save','Save the table to a USB stick as CSV','Insert USB stick, tap Save Table, set Location to USB Memory, enter a File Name, tick CSV File and tap Save.',function(){return S.L.save;}],
       ['off','Empty the compartment and switch off','Open the lid, Remove both cells, close the lid, then press Power off.',function(){return S.phase==='off'&&!S.cuv&&!S.ref&&!S.lid;}]
     ];
@@ -2479,7 +2792,8 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       function to(k){return i<=NM.indexOf(k);}
       if(to('rot'))S.L.rot=false;if(to('empty')){S.L.empty=S.L.looked=false;}
       if(to('mode'))S.L.mode=false;
-      if(to('peak'))S.L.peak=null;if(to('ask')){S.L.ask=false;$('u19rev').innerHTML='';}
+      if(to('peak'))S.L.peak=null;if(to('ident'))S.L.ident=null;if(to('ask')){S.L.ask=false;S.L.avg=null;}if(to('color')){S.L.color=false;$('u19rev').innerHTML='';}
+      if(to('color')){S.asking=null;var sp=document.getElementById('sciPick');if(sp)sp.remove();var sa=st.querySelector('.sqagain');if(sa)sa.remove();}
       if(to('save'))S.L.save=false;
       if(quiet)return;
       S.tok++;S.run=null;S.ov=null;S.save=null;S.opn=false;S.pk=null;
@@ -2508,6 +2822,8 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       $('u19pow').textContent=S.phase==='off'?'Power on':'Power off';$('u19lidb').textContent=S.lid?'Close lid':'Open lid';$('u19usbb').textContent=S.usb?'Take out USB stick':'Insert USB stick';
       ['u19lidb','u19lS','u19eS','u19lR','u19eR'].forEach(function(id){$(id).disabled=S.busy;});
       if(S.seen.photo&&!S.seen.ask)askNow();
+      if(S.seen.peak&&!S.seen.ident&&!S.asking&&!st.querySelector('.sqagain'))setTimeout(function(){if(st.isConnected&&!S.seen.ident)askIdent();},900);
+      if(S.seen.ask&&!S.seen.color&&!S.asking&&!st.querySelector('.sqagain'))setTimeout(function(){if(st.isConnected&&!S.seen.color)askColor();},1400);
     }
     paint();showCells();render();say('Start by turning the model. Click the lid, the power switch or any other part.');labSteps();
   }
@@ -2748,7 +3064,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
 
     /* ---------- cuvettes ---------- */
     var conds={};
-    function newCond(){var sp=[];for(var i=0;i<3;i++)sp.push(0.08+Math.random()*0.84);var r=Math.random();return {smudge:Math.random()<0.5,bub:Math.random()<0.35,low:r<0.2,over:r>=0.2&&r<0.35,spikes:sp,turned:Math.random()<0.5,mat:'q',rolled:false};}
+    function newCond(){var sp=[];for(var i=0;i<3;i++)sp.push(0.08+Math.random()*0.84);var r=Math.random();var fl=vFlaw();return {smudge:fl.smudge,bub:fl.bub,low:r<0.2,over:r>=0.2&&r<0.35,spikes:sp,turned:Math.random()<0.5,mat:'q',rolled:false};}
     function getCond(id){return conds[id]||(conds[id]=newCond());}
     window.__u26conds=conds;
     function ckey(slot,id){return slot==='R'?'blank':(id==='blank'?'blankS':id);}
@@ -2794,7 +3110,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     var I3={rx:-14,ry:-55,ca:0,spin:0,jig:0,busy:false,els:null};
     var i3CW=75,i3CH=270,i3WALL=6,i3MINH=120,i3MAXH=228;
     function isClean(c){return !!c&&!c.smudge&&!c.bub&&!c.low&&!c.over&&!c.turned&&c.mat==='q'&&c.sides===15;}
-    function i3Lvl(c){return c.low?54:(c.over?258:180);}
+    function i3Lvl(c){if(c.lvA!=null)return c.lvA;return c.low?54:(c.over?258:180);}
     function i3face(w,h,t,bg,inner,ex){return '<div class="i3f" style="width:'+w+'px;height:'+h+'px;margin:'+(-h/2)+'px 0 0 '+(-w/2)+'px;transform:'+t+';background:'+bg+';'+(ex||'')+'">'+(inner||'')+'</div>';}
     function i3box(x0,x1,y0,y1,z0,z1,s){var B0=i3CH/2,cx=(x0+x1)/2,cy=B0-(y0+y1)/2,cz=(z0+z1)/2,w=x1-x0,h=y1-y0,d=z1-z0,o='';
       if(s.fr)o+=i3face(w,h,'translate3d('+cx+'px,'+cy+'px,'+z1+'px)',s.fr);if(s.bk)o+=i3face(w,h,'translate3d('+cx+'px,'+cy+'px,'+z0+'px) rotateY(180deg)',s.bk);
@@ -2868,8 +3184,8 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         var L=i3Lvl(c);c.bubs.forEach(function(b){b.d0=b.y;b.del=Math.random()*.35;b.wob=Math.random()*6.28;});
         i3Tween(still?1:1700,function(k){c.bubs.forEach(function(b){var q=Math.max(0,Math.min(1,(k-b.del)/(1-b.del))),top=L-b.r-1;b.dy=(top-b.d0)*q*q;b.x+=Math.sin(b.wob+k*18)*.25;b.s=q>.92?Math.max(0,1-(q-.92)/.08):1;});},
           function(){fg.className='i3fing';c.bub=false;c.bubs=null;buildI3();lockI3(false);fb.textContent='Tapped it twice. The bubbles floated up and popped at the surface.';});},640);},still?0:420);};
-    document.getElementById('u26Top').onclick=function(){if(I3.busy)return;var c=getCond(inspId);if(c.low)c.low=false;else c.over=true;fb.textContent=c.over?'Added too much. It is above the max mark now.':'Liquid added up to the marks.';buildI3();paintCuv();};
-    document.getElementById('u26Drain').onclick=function(){if(I3.busy)return;var c=getCond(inspId);if(c.over)c.over=false;else c.low=true;fb.textContent=c.low?'Removed too much. It is below the min mark now.':'Removed the excess back to the marks.';buildI3();paintCuv();};
+    document.getElementById('u26Top').onclick=function(){if(I3.busy)return;var c=getCond(inspId),f0=i3Lvl(c);if(c.low)c.low=false;else c.over=true;var t0=i3Lvl(c),msg=c.over?'Added too much. It is above the max mark now.':'Liquid added up to the marks.';lockI3(true);c.lvA=f0;fb.textContent='Pipette tip goes below the surface first, then it dispenses slowly.';vPip({host:ic.querySelector('#i3s'),B0:i3CH/2,from:f0,to:t0,col:'#9fc4f0',setLvl:function(v){c.lvA=v;buildI3();},done:function(){c.lvA=null;lockI3(false);fb.textContent=msg;buildI3();paintCuv();}});};
+    document.getElementById('u26Drain').onclick=function(){if(I3.busy)return;var c=getCond(inspId),f0=i3Lvl(c);if(c.over)c.over=false;else c.low=true;var t0=i3Lvl(c),msg=c.low?'Removed too much. It is below the min mark now.':'Removed the excess back to the marks.';lockI3(true);c.lvA=f0;fb.textContent='Pipette tip goes below the surface first, then it draws liquid up slowly.';vPip({host:ic.querySelector('#i3s'),B0:i3CH/2,from:f0,to:t0,col:'#9fc4f0',setLvl:function(v){c.lvA=v;buildI3();},done:function(){c.lvA=null;lockI3(false);fb.textContent=msg;buildI3();paintCuv();}});};
 
     /* ---------- measurement model ----------
        Reported value = sample beam minus reference beam, minus the same difference during the correction (baseline or auto zero).
@@ -2998,9 +3314,10 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         if(bt==='peak'){bb='<div class="swtbl"><table class="ptbl"><thead><tr><th>No.</th><th>P/V</th><th>Wavelength nm.</th><th>Abs.</th><th>Description</th></tr></thead><tbody>';
           for(var i=0;i<Math.max(4,pr.length);i++){var r=pr[i];bb+='<tr><td>'+(r?i+1:'')+'</td><td>'+(r?'<i class="pv '+(r[0]==='P'?'p':'v')+'" title="'+(r[0]==='P'?'Peak':'Valley')+'">'+(r[0]==='P'?'&uarr;':'&darr;')+'</i>':'')+'</td><td>'+(r?r[1].toFixed(1):'')+'</td><td>'+(r?ab3(r[2]):'')+'</td><td></td></tr>';}
           bb+='</tbody></table></div><div class="swpk"><label for="u26th">Threshold</label><input class="swin2" type="number" id="u26th" data-f="th" value="'+S.th+'" min="0.001" max="1" step="0.001">'+swBtn('autoth','Auto')+'<label><input type="checkbox" checked disabled> Peak</label><label><input type="checkbox" checked disabled> Valley</label>'+swBtn('peakexec','Execute')+'</div>';}
+        else if(bt==='eval')bb=evalHtml();
         else if(bt==='param')bb='<div class="swtbl pnote">Start '+P.from+' nm, end '+P.to+' nm, interval '+P.interval+' nm, '+spd()[1]+', slit '+P.slit+' nm<br>Light source change: '+P.sw+' nm. Stair correction: '+(P.stair?'on':'off')+'</div>';
         else bb='<div class="swtbl pnote">Not available in this practice lab yet.</div>';
-        var tabs=[['peak','Peak'],['pa','Peak Area'],['pp','Point Pick'],['man','Manipulate'],['param','Parameter'],['hist','History'],['sum','Summary']];
+        var tabs=[['peak','Peak'],['eval','Spectral Evaluation'],['pa','Peak Area'],['pp','Point Pick'],['man','Manipulate'],['param','Parameter'],['hist','History'],['sum','Summary']];
         h=frame('Spectrum','<div class="swbody">'+logHtml(S.curve?'<div>&#9660; '+esc(S.curName)+(S.saved?'':' *')+'</div><div class="in">RawData</div>':'')+
           '<div class="swc"><div class="swgt"><span class="on">Active</span><span>Overlay</span><span>Evaluation</span><span>Color</span></div><div class="swgr"><div class="gtl">'+(S.curve?esc(S.curName)+' - RawData':'')+'</div><canvas id="u26tsg" width="520" height="230"></canvas></div></div></div>'+
           '<div class="swbt"><div class="swbtabs">'+tabs.map(function(x){return '<button type="button" class="'+(bt===x[0]?'on':'')+'" data-act="btab" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div><div class="swbbody">'+bb+'</div></div>');
@@ -3036,6 +3353,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         else{S.offBad=false;say('Instrument switched off.');}
         offCheck();}
       draw3d();render();upd();}
+    var powerBtn0=powerBtn;powerBtn=function(){if(S.busy)return powerBtn0();vHand({st:st,sel:'[data-u26="power"]',pose:'point',act:powerBtn0});};
     document.getElementById('u26Pow').onclick=powerBtn;
     document.getElementById('u26Warm').onclick=function(){if(S.busy)return;if(!S.power){say('Switch the instrument on first.');return;}if(S.warm){say('Already warmed up.');return;}
       var n=30;S.busy=true;say('Skipping ahead 30 minutes...');upd();
@@ -3082,11 +3400,27 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         else{S.seen.scan=true;say('Scan complete. Save it now, before you do anything else.');
           document.getElementById('u26Rev').innerHTML='<p style="margin:10px 0 6px">Read the graph: where are the peaks, and is any part too dark to trust (above about 2 Abs)?</p>'+(S.lastFl.length?'<p style="margin:0">Something looks off: '+S.lastFl[0]+'.</p>':'');}
         render();upd();});}
+    function shortName(s){return s.name.replace(/,.*$/,'').replace(/\s*\(.*\)$/,'');}
+    function evalHtml(){
+      if(!S.curve||!S.cs||S.cs==='blank')return '<div class="u26ev pnote">Scan a mystery sample first. Spectral Evaluation then compares it with the reference spectra registered in the library.</div>';
+      if(!S.peakShown)return '<div class="u26ev pnote">Run Peak, Execute first. The evaluation uses the detected peaks.</div>';
+      var s=S.cs,fl=(S.lastFl||[]).length,cov=S.scanLo<=s.need[0]&&S.scanHi>=s.need[1],r1=Math.max(.6,.997-.045*fl-(cov?0:.25)),seed=S.scanN*7+s.id.charCodeAt(0);
+      var rest=SM.filter(function(q){return q!==s;}).map(function(q,i){return [q,.16+(((seed+i*17)*37)%53)/100];}).sort(function(a,b){return b[1]-a[1];}).slice(0,2);
+      var rows=[[s,r1]].concat(rest),pass=r1>=.95;
+      return '<div class="u26ev"><b>Spectral Evaluation</b> (library: Practice references, '+SM.length+' entries; method: correlation over the scanned range)<table><thead><tr><th>Rank</th><th>Library entry</th><th>Correlation</th></tr></thead><tbody>'+
+        rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(shortName(r[0]))+'</td><td>'+r[1].toFixed(3)+'</td></tr>';}).join('')+'</tbody></table>'+
+        '<div style="margin-top:4px">Judgment: <span class="'+(pass?'pass':'fail')+'">'+(pass?'Pass':'Fail')+'</span> (limit 0.950)'+(pass?'':'. The match is weak: fix the cuvette or rescan 700 to 200 nm, then evaluate again.')+'</div>'+
+        '<div class="pnote" style="margin-top:4px">Practice version: the real function compares against spectra you register yourself and sets its own pass limits.</div></div>';}
+    function askIdent(){var L=S.plast;if(!L||S.seen.ident||document.getElementById('sciPick'))return;var s=L.s;
+      sciPick({host:st,say:'Which compound was it?',q:'Thanks for the number. For my notebook: which compound did LabSolutions identify for mystery sample '+s.id+'?',
+        html:'<div class="sqnames">'+SM.map(function(q){return '<button type="button" class="sqopt" data-pick="'+q.id+'"><b>'+esc(shortName(q))+'</b></button>';}).join('')+'</div><p class="pnote" style="margin:4px 0 0">Check the Spectral Evaluation tab under the graph if you did not write it down.</p>',
+        onPick:function(v,fk){if(v!==s.id){fk.textContent=S.evalId===s.id?'That is not what Spectral Evaluation said. Open its tab under the graph and read the top row.':'Check the Spectral Evaluation tab under the graph for this sample (scan it and run Peak first if needed).';return {};}
+          S.seen.ident=true;fk.textContent='Got it: '+shortName(s)+'. Thanks!';figAct('cheer','Logged it!',2600);reveal(s,L.fl);say('Reported. Now unload, disconnect and switch off (or try another sample).');setTimeout(upd,40);return {done:true};}});}
     function reveal(s,fl){var cov=S.cs!==s||(S.scanLo<=s.need[0]&&S.scanHi>=s.need[1]);
       document.getElementById('u26Rev').innerHTML='<div class="reveal"><b>Mystery sample '+s.id+': '+s.name+'.</b> '+s.note+(fl.length?'<br><br><b>About your data:</b> '+fl.join('; ')+'. Fix it and measure again.':'')+(cov?'':'<br><br><b>Range:</b> your scan ('+S.scanLo+' to '+S.scanHi+' nm) did not cover the band the question asks about.')+'<br><br><small>Spectrum source: '+s.src+'</small></div>';}
     function ask(){var L=S.plast;if(!L||S.asked===S.photoN)return;S.asked=S.photoN;var s=L.s;
       figAskOpen('Mystery '+s.id+': '+s.q,function(v,fk){var a=parseFloat(String(v).replace(/,/g,''));if(!(a>0)){fk.textContent='Type a number in '+s.unit+'.';return null;}
-        if(Math.abs(a-s.ans)<=s.tol+1e-9){S.seen.ask=true;figAct('cheer','Yes, about '+s.ans+' '+s.unit+'!',3200);reveal(s,L.fl);say('Correct: about '+s.ans+' '+s.unit+'. Now unload, disconnect and switch off (or try another sample).');upd();return {done:true};}
+        if(Math.abs(a-s.ans)<=s.tol+1e-9){S.seen.ask=true;figAct('cheer','Yes, about '+s.ans+' '+s.unit+'!',3200);say('Correct: about '+s.ans+' '+s.unit+'. The scientist has one more question.');upd();setTimeout(function(){if(st.isConnected)askIdent();},1600);return {done:true};}
         var cov=S.cs===s&&S.scanLo<=s.need[0]&&S.scanHi>=s.need[1],why='';
         if(s.id==='A'&&Math.abs(L.wl-260)>3)why=' You read '+L.wl.toFixed(1)+' nm. Use 260 nm for DNA.';
         else if(s.id!=='A'&&!cov)why=' Your last scan does not show that band for this sample: rescan it from 700 to 200 nm.';
@@ -3113,7 +3447,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     ts.addEventListener('click',function(e){
       var b=e.target.closest('[data-act]');if(!b||b.disabled)return;var a=b.dataset.act,ph=S.screen==='photo';
       if(a==='na'){say('That is not available in this practice lab yet.');return;}
-      if(a==='btab'){S.btab=b.dataset.t;render();return;}
+      if(a==='btab'){S.btab=b.dataset.t;if(S.btab==='eval'&&S.cs&&S.cs!=='blank'&&S.peakShown){S.seen.eval=true;S.evalId=S.cs.id;say('Spectral Evaluation: best library match is '+shortName(S.cs)+'. Note it down: you will report it to the scientist. Next: Launcher, Photometric.');upd();}render();return;}
       if(S.busy)return;
       if(a==='mode'){var m=b.dataset.m;if(m==='spectrum'){S.screen='spec';S.seen.mode=true;say(S.conn?'Spectrum window open.':'Spectrum window open. Keep the compartment empty and closed, and click Connect.');}
         else if(m==='photometric'){S.screen='photo';say('Photometric window open. It reads absorbance at a fixed wavelength. Click Edit in the control panel to register one.');}
@@ -3139,7 +3473,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       if(a==='saveok'){S.dlg=false;S.saved=true;if(S.cs&&S.cs!=='blank')S.seen.save=true;S.log.push('Data saved');say('Saved as '+S.curName+' (practice only, no file is written). '+(S.stype==='table'?'A data table is a text file with every x and y value.':'The Data type opens again in LabSolutions.')+' Next: open the Peak tab and click Execute.');render();upd();return;}
       if(a==='autoth'){S.th=0.02;render();return;}
       if(a==='peakexec'){if(!S.curve){say('Run a scan first.');return;}S.peakShown=true;S.btab='peak';
-        var pk=findExtrema(true);if(pk.length){var top=pk.reduce(function(m,p){return p[1]>m[1]?p:m;},pk[0]);say('Peaks detected. Tallest: '+top[0].toFixed(1)+' nm, '+top[1].toFixed(3)+' Abs.'+(top[1]>2?' Above 2 Abs less than 1 % of the light gets through, so do not trust that one.':'')+' Next: Launcher, Photometric.');}else say('No peaks found above this threshold.');
+        var pk=findExtrema(true);if(pk.length){var top=pk.reduce(function(m,p){return p[1]>m[1]?p:m;},pk[0]);say('Peaks detected. Tallest: '+top[0].toFixed(1)+' nm, '+top[1].toFixed(3)+' Abs.'+(top[1]>2?' Above 2 Abs less than 1 % of the light gets through, so do not trust that one.':'')+' Next: open the Spectral Evaluation tab to see which compound it is.');}else say('No peaks found above this threshold.');
         if(S.cs&&S.cs!=='blank')S.seen.peak=true;render();upd();return;}
       if(a==='az'){if(ph){photoZero();return;}if(!ready()||!closedOK())return;say('Auto Zero corrects one wavelength only ('+S.wl.toFixed(1)+' nm). For a spectrum, use the baseline (B.L.).');return;}
       if(a==='base'){if(ph){say('For one wavelength, Auto Zero (A.Z.) is the right correction.');return;}if(baseReady()){S.dlg='bl';render();}return;}
@@ -3174,10 +3508,12 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       ['scan','Close the lid and press Start','Close the lid and click the green Start button.'],
       ['save','Save the spectrum right away','Click Save in the toolbar, choose the type, then Save again.'],
       ['peak','Find the peaks: Peak tab, Execute','Under the graph, open the Peak tab and click Execute. Write down the peak wavelength.'],
+      ['eval','Note the compound: Spectral Evaluation tab','Open the Spectral Evaluation tab under the graph. LabSolutions compares your spectrum with its reference library and shows the best match. Write the name down.'],
       ['pm','Open Photometric and register the peak wavelength','Click Launcher, then Photometric. In the control panel click Edit, type the wavelength of your main peak (260 for DNA), click Add, then Close after creating new parameter file.'],
       ['az','Put the blank back in front and press A.Z.','Open the lid, Remove the sample and select Blank. Inspect it again (each pick-up can turn it), then Load it, close the lid and click A.Z.'],
       ['photo','Measure the sample at that wavelength','Open the lid, Remove the blank, Inspect and Load your mystery sample again, close the lid and click Start.'],
       ['ask','Answer the scientist','Use the Photometric reading or the Peak table, and type the answer in the bubble.'],
+      ['ident','Report the compound to the scientist','Pick the compound name that Spectral Evaluation gave you. (Closed the question? Press Answer the scientist above.)'],
       ['off','Unload, disconnect and switch off','Open the lid, remove both cuvettes, close the lid, click Disconnect, then switch the instrument off.']];
     labSteps=function(){var ol=document.getElementById('iSteps');ol.textContent='';ol.style.listStyle='none';ol.style.paddingLeft='0';
       STEPS.forEach(function(s){var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input');
@@ -3391,7 +3727,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
 
     /* ---------- cuvettes ---------- */
     var conds={};
-    function newCond(){var sp=[];for(var i=0;i<3;i++)sp.push(0.08+Math.random()*0.84);var r=Math.random();return {smudge:Math.random()<0.5,bub:Math.random()<0.35,low:r<0.2,over:r>=0.2&&r<0.35,spikes:sp,turned:Math.random()<0.5,mat:'q',rolled:false};}
+    function newCond(){var sp=[];for(var i=0;i<3;i++)sp.push(0.08+Math.random()*0.84);var r=Math.random();var fl=vFlaw();return {smudge:fl.smudge,bub:fl.bub,low:r<0.2,over:r>=0.2&&r<0.35,spikes:sp,turned:Math.random()<0.5,mat:'q',rolled:false};}
     function getCond(id){return conds[id]||(conds[id]=newCond());}
     window.__u36conds=conds;
     function ckey(slot,id){return slot==='R'?'blank':(id==='blank'?'blankS':id);}
@@ -3437,7 +3773,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     var I3={rx:-14,ry:-55,ca:0,spin:0,jig:0,busy:false,els:null};
     var i3CW=75,i3CH=270,i3WALL=6,i3MINH=120,i3MAXH=228;
     function isClean(c){return !!c&&!c.smudge&&!c.bub&&!c.low&&!c.over&&!c.turned&&c.mat==='q'&&c.sides===15;}
-    function i3Lvl(c){return c.low?54:(c.over?258:180);}
+    function i3Lvl(c){if(c.lvA!=null)return c.lvA;return c.low?54:(c.over?258:180);}
     function i3face(w,h,t,bg,inner,ex){return '<div class="i3f" style="width:'+w+'px;height:'+h+'px;margin:'+(-h/2)+'px 0 0 '+(-w/2)+'px;transform:'+t+';background:'+bg+';'+(ex||'')+'">'+(inner||'')+'</div>';}
     function i3box(x0,x1,y0,y1,z0,z1,s){var B0=i3CH/2,cx=(x0+x1)/2,cy=B0-(y0+y1)/2,cz=(z0+z1)/2,w=x1-x0,h=y1-y0,d=z1-z0,o='';
       if(s.fr)o+=i3face(w,h,'translate3d('+cx+'px,'+cy+'px,'+z1+'px)',s.fr);if(s.bk)o+=i3face(w,h,'translate3d('+cx+'px,'+cy+'px,'+z0+'px) rotateY(180deg)',s.bk);
@@ -3511,8 +3847,8 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         var L=i3Lvl(c);c.bubs.forEach(function(b){b.d0=b.y;b.del=Math.random()*.35;b.wob=Math.random()*6.28;});
         i3Tween(still?1:1700,function(k){c.bubs.forEach(function(b){var q=Math.max(0,Math.min(1,(k-b.del)/(1-b.del))),top=L-b.r-1;b.dy=(top-b.d0)*q*q;b.x+=Math.sin(b.wob+k*18)*.25;b.s=q>.92?Math.max(0,1-(q-.92)/.08):1;});},
           function(){fg.className='i3fing';c.bub=false;c.bubs=null;buildI3();lockI3(false);fb.textContent='Tapped it twice. The bubbles floated up and popped at the surface.';});},640);},still?0:420);};
-    document.getElementById('u36Top').onclick=function(){if(I3.busy)return;var c=getCond(inspId);if(c.low)c.low=false;else c.over=true;fb.textContent=c.over?'Added too much. It is above the max mark now.':'Liquid added up to the marks.';buildI3();paintCuv();};
-    document.getElementById('u36Drain').onclick=function(){if(I3.busy)return;var c=getCond(inspId);if(c.over)c.over=false;else c.low=true;fb.textContent=c.low?'Removed too much. It is below the min mark now.':'Removed the excess back to the marks.';buildI3();paintCuv();};
+    document.getElementById('u36Top').onclick=function(){if(I3.busy)return;var c=getCond(inspId),f0=i3Lvl(c);if(c.low)c.low=false;else c.over=true;var t0=i3Lvl(c),msg=c.over?'Added too much. It is above the max mark now.':'Liquid added up to the marks.';lockI3(true);c.lvA=f0;fb.textContent='Pipette tip goes below the surface first, then it dispenses slowly.';vPip({host:ic.querySelector('#i3s'),B0:i3CH/2,from:f0,to:t0,col:'#9fc4f0',setLvl:function(v){c.lvA=v;buildI3();},done:function(){c.lvA=null;lockI3(false);fb.textContent=msg;buildI3();paintCuv();}});};
+    document.getElementById('u36Drain').onclick=function(){if(I3.busy)return;var c=getCond(inspId),f0=i3Lvl(c);if(c.over)c.over=false;else c.low=true;var t0=i3Lvl(c),msg=c.low?'Removed too much. It is below the min mark now.':'Removed the excess back to the marks.';lockI3(true);c.lvA=f0;fb.textContent='Pipette tip goes below the surface first, then it draws liquid up slowly.';vPip({host:ic.querySelector('#i3s'),B0:i3CH/2,from:f0,to:t0,col:'#9fc4f0',setLvl:function(v){c.lvA=v;buildI3();},done:function(){c.lvA=null;lockI3(false);fb.textContent=msg;buildI3();paintCuv();}});};
 
     /* ---------- measurement model ----------
        What the double beam reports = sample side minus reference side, minus whatever both sides looked like during the baseline.
@@ -3670,6 +4006,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
         else{S.offBad=false;say('Instrument switched off. On a real instrument, also clean and dry the cells, collect the waste and fill in the log.');}
         offCheck();}
       draw3d();render();upd();}
+    var powerBtn0=powerBtn;powerBtn=function(){if(S.busy)return powerBtn0();vHand({st:st,sel:'[data-u36="power"]',pose:'point',act:powerBtn0});};
     document.getElementById('u36Pow').onclick=powerBtn;
     document.getElementById('u36Warm').onclick=function(){if(S.busy)return;if(!S.power){say('Switch the instrument on first.');return;}if(S.warm){say('Already warmed up.');return;}
       S.warm=true;S.seen.warm=true;say('15 minutes skipped ahead. Labs differ: one UV-3600 Plus SOP waits 15 minutes, and Shimadzu suggests about 30 for its sister models. Its baseline figures are quoted 2 hours after the lamps go on.');upd();};
@@ -4196,11 +4533,11 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     });
     ts.addEventListener('input',function(e){if(e.target.id==='nName')S.nextName=e.target.value;});
     ts.addEventListener('change',function(e){if(e.target.id==='dNw'){grab();render();}});
-    $('nPow').onclick=power;$('bStartI').onclick=function(){doMeasure('sample');};
+    var power0=power;power=function(){vHand({st:st,sel:'[data-hot="power"]',pose:'point',act:power0});};$('nPow').onclick=power;$('bStartI').onclick=function(){doMeasure('sample');};
     [].forEach.call(document.querySelectorAll('#levRow button'),function(b){b.onclick=function(){setLev(b.dataset.lev);};});
     $('bDrop').onclick=function(){
       if(S.drop)return say('There is already a drop on the target. Measure it or remove it first.');
-      S.drop={src:$('nSrc').value,vol:+$('nVol').value,bub:S.forceBub==null?Math.random()<.18:S.forceBub};
+      S.drop={src:$('nSrc').value,vol:+$('nVol').value,bub:S.forceBub==null?Math.random()<.95:S.forceBub};
       say(S.drop.vol+' µL of '+(S.drop.src==='buf'?'TE buffer':'tube '+S.drop.src)+' on the target. Look at the drop before you measure.');leds();};
     $('bRem').onclick=function(){if(!S.drop)return say('The target is already empty.');S.drop=null;say('Drop taken off.');leds();};
 
@@ -4702,7 +5039,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
       [].forEach.call(p.querySelectorAll('[data-act]'),function(b){b.onclick=function(){setAct(b.dataset.act);};});
       [].forEach.call(p.querySelectorAll('[data-v]'),function(b){b.onclick=function(){var i=+b.dataset.v;S.vials[i]=S.vials[i]===null?S.trayS[i]:null;sync3d();renderPanel();};});
       var q=function(i,f){var e=$(i);if(e)e.onclick=f;};
-      q('bPurge',purge);q('bCov',function(){S.cover=!S.cover;sync3d();say(S.cover?'Front cover open. Pump B is the upper pair of heads, pump A the lower pair. The round knob between each pair is the drain valve.':'Front cover closed.');renderPanel();});q('bPump',pumpTog);q('bLamp',lampTog);q('bPow',powTog);q('cPm',pumpTog);
+      q('bPurge',purge);q('bCov',function(){S.cover=!S.cover;sync3d();say(S.cover?'Front cover open. Pump B is the upper pair of heads, pump A the lower pair. The round knob between each pair is the drain valve.':'Front cover closed.');renderPanel();});var powTog0=powTog;powTog=function(){vHand({st:st,sel:'[data-hit="power"]',pose:'point',act:powTog0});};q('bPump',pumpTog);q('bLamp',lampTog);q('bPow',powTog);q('cPm',pumpTog);
       q('bDrw',function(){S.drawer=!S.drawer;sync3d();renderPanel();});
       q('cIns',function(){if(S.col){say('Remove the clamped column first, or work with the one already installed.');return;}openInsp($('cSel').value);});
       q('cDoor',function(){if(S.run){say('Wait for the run to finish.');return;}S.door=!S.door;if(S.door)S.eq=0;camOven(S.door);sync3d();say(S.door?'Door open. The camera moved into the oven.':(S.col&&S.col.inlet&&S.col.outlet?'Click. Door closed.'+(S.col.leakOk?'':' You have not passed the leak check yet. Reopen the door and run it before you start a run.'):'Door closed. Connect both fittings of a clamped column first, then close the door.'));renderPanel();});
@@ -5851,7 +6188,8 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     function draw3d(){
       var din=document.getElementById('cgTrayIn'),dout=document.getElementById('cgTrayOut'),t=trayHTML();
       din.innerHTML=S.trayIn?grp('data-cg="tray"',t,'translate3d(0,-55.5px,41px)','cursor:pointer;'):'';
-      dout.innerHTML=S.trayIn?'':grp('data-cg="tray"',t,'translate3d(-186px,0,70px)','cursor:pointer;');
+      /* white bench paper under the tray so it stands out from the black bench; tray lifted a little so it never sinks into the bench top */
+      dout.innerHTML=f(175,165,'translate3d(-186px,'+(B-2.5)+'px,70px) rotateX(90deg)','repeating-linear-gradient(45deg,rgba(0,0,0,.018) 0 2px,transparent 2px 5px),linear-gradient(135deg,#ffffff,#eef1f4)','<i style="position:absolute;inset:6px;border:1px dashed rgba(120,135,155,.35)"></i>','box-shadow:0 0 0 1px #b9c0ca,0 0 6px rgba(255,255,255,.6);')+(S.trayIn?'':grp('data-cg="tray"',t,'translate3d(-186px,-6px,70px)','cursor:pointer;'));
       document.getElementById('cgDrawer').style.transform='translateZ('+(S.drawer?ZO:0)+'px)';
       document.getElementById('cgUsb3').style.display=S.usb?'block':'none';
       document.getElementById('cgUsbB').style.display=S.usb?'none':'block';
@@ -6156,6 +6494,13 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     function btns(){var g=function(id){return document.getElementById(id);};g('cgMains').textContent='Rear switch: '+(S.mains?'on':'off');g('cgDrw').textContent=S.drawer?'Close drawer':'Open drawer';g('cgTin').textContent=S.trayIn?'Take tray out':'Put tray in drawer';g('cgUsb').textContent=S.usb?'Unplug USB drive':'Plug in USB drive';
       g('cgTray').value=S.tray;g('cgSel').value=S.samp;}
     function on(id,fn){document.getElementById(id).onclick=fn;}
+    /* the gloved hand does the switches, the USB drive, the drawer and the tray; the camera looks into the tray while it is out */
+    var powerBtn0=powerBtn,drawerBtn0=drawerBtn,trayBtn0=trayBtn,usbBtn0=usbBtn;
+    powerBtn=function(){vHand({st:st,sel:'[data-cg="power"]',pose:'point',act:powerBtn0,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
+    usbBtn=function(){vHand({st:st,sel:'[data-cg="usb"]',pose:'pinch',item:S.usb?null:'usb',act:usbBtn0,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
+    drawerBtn=function(){if(S.busy)return drawerBtn0();var op=!S.drawer;vHand({st:st,sel:'[data-cg="drawer"]',pose:op?'hook':'palm',mark:function(){return op?vMark(document.getElementById('cgDrawer'),0,B-67.5,fz(67.5)+1,'lip'):vMark(document.getElementById('cgDrawer'),0,B-38,121,'face');},track:750,s:1.15,act:drawerBtn0,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
+    trayBtn=function(){if(!S.drawer||S.busy)return trayBtn0();var out=S.trayIn;vCarry({st:st,edge:[-65.5,B-5,0],probe:out?['#cgTrayOut','translate3d(-186px,'+(B-6)+'px,70px) rotateX(90deg)']:['#cgTrayIn','translate3d(0px,'+(B-55.5)+'px,41px) rotateX(90deg)'],sel:out?'#cgTrayIn [data-cg="tray"]':'#cgTrayOut [data-cg="tray"]',dest:out?'#cgTrayOut [data-cg="tray"]':'#cgTrayIn [data-cg="tray"]',act:trayBtn0,path:out?[[0,-55.5,186],[0,-108,186],[-186,-108,186],[-186,-108,70],[-186,-6,70]]:[[-186,-6,-75],[-186,-108,-75],[-186,-108,41],[0,-108,41],[0,-55.5,41]],after:out?{sel:'#cgTrayOut [data-cg="tray"]',tilt:-60,s:1.7,stay:true}:null,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
+    var mainsBtn0=mainsBtn;mainsBtn=function(){vHand({st:st,sel:'[data-cg="mains"]',pose:'point',act:mainsBtn0,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
     on('cgMains',mainsBtn);on('cgOn',powerBtn);on('cgDrw',drawerBtn);on('cgTin',trayBtn);on('cgUsb',usbBtn);
     document.getElementById('cgSel').onchange=function(){if(S.onTray){this.value=S.samp;say('Remove the sample on the tray first.');return;}S.samp=this.value;S.activated=false;var s=sampObj();if(s)say('Mystery '+s.id+': '+s.txt+'. Which tray and application does this stain need?');upd();};
     document.getElementById('cgTray').onchange=function(){if(S.trayIn||S.onTray){this.value=S.tray;say(S.trayIn?'Take the tray out of the drawer before you swap it.':'Remove the sample before you swap trays.');return;}S.tray=this.value;S.wiped=false;say('Swapped to the '+TRAYS[S.tray]+'.'+(S.dirt[S.tray]?' It still has residue on it: wipe it first.':''));draw3d();render();upd();};
@@ -6174,6 +6519,11 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     cub.addEventListener('click',function(e){var t=e.target.closest('[data-cg]');if(!t)return;var k=t.dataset.cg;
       if(k==='power')powerBtn();else if(k==='mains')mainsBtn();else if(k==='drawer')drawerBtn();else if(k==='tray')trayBtn();else if(k==='usb')usbBtn();});
     /* ---------- checklist ---------- */
+    (function(){var b=document.getElementById('cgPlace');if(!b||!b.onclick)return;var f=b.onclick;b.onclick=function(){var self=this,was=S.onTray&&!S.removed;if(S.trayIn||VH.busy)return f.apply(self);vSpatula({st:st,host:document.getElementById('cub'),B:B,box:[-186,215],tray:'#cgTrayOut [data-cg="tray"]',after:{sel:'#cgTrayOut [data-cg="tray"]',tilt:-60,s:1.7},act:function(){f.apply(self);},gel:function(){if(was||!S.onTray||S.removed)return null;var t=document.querySelector('#cgTrayOut [data-cg="tray"]');return t&&t.lastElementChild;},target:function(){return [-186+S.off.x*5,B-14.4,53+S.off.y*5];}});};})();
+    (function(){function look(){if(!S.trayIn&&!VH.busy)setTimeout(function(){vFocus(st,'[data-cg="tray"]',{tilt:-60,s:1.7});},40);}
+      ['cgPlace','cgRem','cgFlip'].forEach(function(id){var b=document.getElementById(id);if(!b||!b.onclick)return;var f=b.onclick;b.onclick=function(){var r=f.apply(this,arguments);look();return r;};});
+      ['cgTray','cgSel'].forEach(function(id){var b=document.getElementById(id);if(!b||!b.onchange)return;var f=b.onchange;b.onchange=function(){var r=f.apply(this,arguments);look();return r;};});
+      var w=document.getElementById('cgWipe');if(w&&w.onclick){var wf=w.onclick;w.onclick=function(){var self=this;if(S.trayIn||S.onTray&&!S.removed)return wf.apply(self);vHand({st:st,sel:'[data-cg="tray"]',pose:'pinch',item:'wipe',wipe:true,tilt:-60,s:1.7,stay:true,act:function(){wf.apply(self);}});};}})();
     var STEPS=[
       ['rot','Look the imager over: the right side and the back','Drag the 3D model or use its arrows. Find the On button and USB port on the right side, then the on/off switch at the back.'],
       ['mains','Turn on the rear on/off switch','Click the switch in the black power module at the back, or press Rear switch. The On button does nothing without it.'],
@@ -6616,7 +6966,7 @@ select.tsin{width:auto;min-width:130px;background:#8b929b;padding:8px;text-align
     function btns(){var g=function(id){return document.getElementById(id);};g('tbLid').textContent=S.lid?'Take the lid off':'Put the lid on';g('tbDial').textContent=S.locked?'Turn dial to Unlock':'Turn dial to Lock';
       g('tbGlove').textContent=S.gloves?'Gloves are on':'Put on gloves';g('tbPwr').textContent=S.on?'Switch the unit off':'Switch the unit on';g('tbSel').value=S.samp;g('tbMem').value=S.mem;g('tbPon').textContent=S.ponceau?'Rinse off Ponceau S':'Ponceau S stain (optional)';}
     var on=function(id,fn){document.getElementById(id).onclick=fn;};
-    on('tbGlove',glove);on('tbPwr',power);on('tbTake',takePack);on('tbInsp',inspect);on('tbOpen',openPack);on('tbLB',function(){layer('B');});on('tbLG',function(){layer('G');});on('tbLT',function(){layer('T');});
+    var power0=power;power=function(){vHand({st:st,sel:'[data-tb="power"]',pose:'point',act:power0});};on('tbGlove',glove);on('tbPwr',power);on('tbTake',takePack);on('tbInsp',inspect);on('tbOpen',openPack);on('tbLB',function(){layer('B');});on('tbLG',function(){layer('G');});on('tbLT',function(){layer('T');});
     on('tbRoll',roll);on('tbUndo',undo);on('tbLid',lidBtn);on('tbDial',dialBtn);on('tbInA',function(){insert('A');});on('tbInB',function(){insert('B');});on('tbOut',pullOut);
     on('tbMemOut',memOut);on('tbPon',pon);on('tbDisc',discard);on('tbRinse',rinse);
     document.getElementById('tbSel').onchange=function(){if(S.layers.length||S.bay){this.value=S.samp;say('Finish or discard the current sandwich first.');return;}S.samp=this.value;S.memOut=false;S.res=null;S.ponceau=false;S.done=false;var s=sampObj();
@@ -6846,7 +7196,8 @@ pg(RT,'linear-gradient(#555861,#43454c)')+ext(RT,-3.5,'#2a2b2f')+pg(RT.map(funct
     function draw3d(){
       var din=document.getElementById('cpTrayIn'),dout=document.getElementById('cpTrayOut'),t=trayHTML();
       din.innerHTML=S.trayIn?grp('data-cp="tray"',t,'translate3d(0,-24px,56px)','cursor:pointer;'):'';
-      dout.innerHTML=S.trayIn?'':grp('data-cp="tray"',t,'translate3d(-172px,0,70px)','cursor:pointer;');
+      /* white bench paper under the tray so it stands out from the black bench; tray lifted a little so it never sinks into the bench top */
+      dout.innerHTML=f(165,135,'translate3d(-172px,'+(B-2.5)+'px,70px) rotateX(90deg)','repeating-linear-gradient(45deg,rgba(0,0,0,.018) 0 2px,transparent 2px 5px),linear-gradient(135deg,#ffffff,#eef1f4)','<i style="position:absolute;inset:6px;border:1px dashed rgba(120,135,155,.35)"></i>','box-shadow:0 0 0 1px #b9c0ca,0 0 6px rgba(255,255,255,.6);')+(S.trayIn?'':grp('data-cp="tray"',t,'translate3d(-172px,-6px,70px)','cursor:pointer;'));
       document.getElementById('cpDrawer').style.transform='translateZ('+(S.drawer?120:0)+'px)';
       document.getElementById('cpUsb3').style.display=S.usb?'block':'none';
       document.getElementById('cpUsbB').style.display=S.usb?'none':'block';
@@ -7195,6 +7546,12 @@ pg(RT,'linear-gradient(#555861,#43454c)')+ext(RT,-3.5,'#2a2b2f')+pg(RT.map(funct
       var tt=document.getElementById('cpTvTxt');if(tt)tt.textContent=S.trayIn?(S.drawer?'The tray is on the imaging stage. Take it out to load or clean it.':'The tray is in the drawer. Open the drawer and take it out to load or clean it.'):'Tray on the bench ('+TRAYS[S.tray]+'). Dashed boxes: Small, Medium and Large image areas.';}
     function btns(){var g=function(id){return document.getElementById(id);};g('cpDrw').textContent=S.drawer?'Close drawer':'Open drawer';g('cpTin').textContent=S.trayIn?'Take tray out':'Put tray in drawer';g('cpUsb').textContent=S.usb?'Unplug USB drive':'Plug in USB drive';
       g('cpTray').value=S.tray;g('cpSel').value=S.samp;}
+    /* the gloved hand does the switches, the USB drive, the drawer and the tray; the camera looks into the tray while it is out */
+    var powerBtn0=powerBtn,drawerBtn0=drawerBtn,trayBtn0=trayBtn,usbBtn0=usbBtn;
+    powerBtn=function(){vHand({st:st,sel:'[data-cp="power"]',pose:'point',act:powerBtn0,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
+    usbBtn=function(){vHand({st:st,sel:'[data-cp="usb"]',pose:'pinch',item:S.usb?null:'usb',act:usbBtn0,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
+    drawerBtn=function(){if(S.busy)return drawerBtn0();var op=!S.drawer;vHand({st:st,sel:'[data-cp="drawer"]',pose:op?'hook':'palm',mark:function(){return op?vMark(document.getElementById('cpDrawer'),0,B-47,fz(47)+2,'lip'):vMark(document.getElementById('cpDrawer'),0,B-52,fz(52)+2,'face');},track:750,s:1.15,act:drawerBtn0,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
+    trayBtn=function(){if(!S.drawer||S.busy)return trayBtn0();var out=S.trayIn;vCarry({st:st,edge:[-62,B-4,0],probe:out?['#cpTrayOut','translate3d(-172px,'+(B-6)+'px,70px) rotateX(90deg)']:['#cpTrayIn','translate3d(0px,'+(B-24)+'px,56px) rotateX(90deg)'],sel:out?'#cpTrayIn [data-cp="tray"]':'#cpTrayOut [data-cp="tray"]',dest:out?'#cpTrayOut [data-cp="tray"]':'#cpTrayIn [data-cp="tray"]',act:trayBtn0,path:out?[[0,-24,176],[0,-80,176],[-172,-80,176],[-172,-80,70],[-172,-6,70]]:[[-172,-6,-50],[-172,-80,-50],[-172,-80,56],[0,-80,56],[0,-24,56]],after:out?{sel:'#cpTrayOut [data-cp="tray"]',tilt:-60,s:1.7,stay:true}:null,home:function(){return 'rotateX('+S.tilt+'deg) rotateY('+S.rot+'deg)';}});};
     document.getElementById('cpDrw').onclick=drawerBtn;document.getElementById('cpTin').onclick=trayBtn;document.getElementById('cpUsb').onclick=usbBtn;
     document.getElementById('cpSel').onchange=function(){if(S.onTray&&!S.removed){this.value=S.samp;say('Remove the sample on the tray first.');return;}S.samp=this.value;var s=sampObj();if(s)say('Mystery '+s.id+': '+s.txt+'. Which tray and application does it need?');upd();};
     document.getElementById('cpTray').onchange=function(){if(S.trayIn){this.value=S.tray;say('Take the tray out of the drawer before swapping it.');return;}if(S.onTray&&!S.removed){this.value=S.tray;say('Remove the sample before swapping trays.');return;}S.tray=this.value;S.dirty=false;S.wiped=false;say('Swapped to the '+TRAYS[S.tray]+'.'+(S.tray==='white'&&!S.calib?' This White tray has never been calibrated on this imager.':''));draw3d();render();upd();};
@@ -7210,6 +7567,11 @@ pg(RT,'linear-gradient(#555861,#43454c)')+ext(RT,-3.5,'#2a2b2f')+pg(RT.map(funct
       if(k==='power')powerBtn();else if(k==='drawer')drawerBtn();else if(k==='tray'){if(!S.drawer&&!S.trayIn){say('Open the drawer first, then put the tray in.');return;}trayBtn();}else if(k==='usb')usbBtn();
       else if(k==='rear')say('This is the main power switch. In this practice lab it stays on, and you start the imager with the power button on the front.');});
     /* ---------- checklist ---------- */
+    (function(){var b=document.getElementById('cpPlace');if(!b||!b.onclick)return;var f=b.onclick;b.onclick=function(){var self=this,was=S.onTray&&!S.removed;if(S.trayIn||VH.busy)return f.apply(self);vSpatula({st:st,host:document.getElementById('cub'),B:B,box:[-172,215],tray:'#cpTrayOut [data-cp="tray"]',after:{sel:'#cpTrayOut [data-cp="tray"]',tilt:-60,s:1.7},act:function(){f.apply(self);},gel:function(){if(was||!S.onTray||S.removed)return null;var t=document.querySelector('#cpTrayOut [data-cp="tray"]');return t&&t.lastElementChild;},target:function(){return [-172+S.off.x*4,B-12.4,67+S.off.y*4];}});};})();
+    (function(){function look(){if(!S.trayIn&&!VH.busy)setTimeout(function(){vFocus(st,'[data-cp="tray"]',{tilt:-60,s:1.7});},40);}
+      ['cpPlace','cpRem','cpFlip'].forEach(function(id){var b=document.getElementById(id);if(!b||!b.onclick)return;var f=b.onclick;b.onclick=function(){var r=f.apply(this,arguments);look();return r;};});
+      ['cpTray','cpSel'].forEach(function(id){var b=document.getElementById(id);if(!b||!b.onchange)return;var f=b.onchange;b.onchange=function(){var r=f.apply(this,arguments);look();return r;};});
+      var w=document.getElementById('cpWipe');if(w&&w.onclick){var wf=w.onclick;w.onclick=function(){var self=this;if(S.trayIn||S.onTray&&!S.removed)return wf.apply(self);vHand({st:st,sel:'[data-cp="tray"]',pose:'pinch',item:'wipe',wipe:true,tilt:-60,s:1.7,stay:true,act:function(){wf.apply(self);}});};}})();
     var STEPS=[
       ['rot','Look over the imager: power button, status light, vents and side USB ports','The power button and status light are on the front, at the lower right of the screen. Drag the 3D model (or use the arrows) to see the right side, with its USB ports in a green recess and air vents that must stay clear.'],
       ['power','Press the power button and wait for the green light','Click the round power button on the front. The status light is white while it starts and green when it is ready.'],
